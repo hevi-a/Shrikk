@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>چیروکا دزیکەر justmafaی</title>
+
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Load Kurdish-friendly Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            kurdish: ['"Noto Naskh Arabic"', '"Inter"', 'sans-serif'],
+            sans: ['"Noto Naskh Arabic"', '"Inter"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    /* ANIMATED CINEMATIC DYNAMIC BACKGROUND */
+    @keyframes atmosphericMove {
+      0% {
+        background-position: 0% 0%, 0% 0%, 0% 0%, 0px 0px, 0px 0px, 0px 0px, 0px 0px, 0px 0px;
+        filter: hue-rotate(0deg);
+      }
+      50% {
+        background-position: 100% 50%, 50% 100%, 80% 30%, 40px -50px, -30px 40px, 50px 20px, -40px -30px, 30px 60px;
+        filter: hue-rotate(15deg);
+      }
+      100% {
+        background-position: 0% 0%, 0% 0%, 0% 0%, 0px 0px, 0px 0px, 0px 0px, 0px 0px, 0px 0px;
+        filter: hue-rotate(0deg);
+      }
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-family: 'Noto Naskh Arabic', 'Inter', sans-serif;
+      background-color: #05020a;
+      /* CINEMATIC ATMOSPHERIC BACKGROUND WITH ANIMATION */
+      background-image: 
+        radial-gradient(circle at 50% 20%, rgba(244, 63, 107, 0.22) 0%, transparent 55%),
+        radial-gradient(circle at 10% 80%, rgba(147, 51, 234, 0.18) 0%, transparent 45%),
+        radial-gradient(circle at 90% 70%, rgba(236, 72, 153, 0.18) 0%, transparent 50%),
+        radial-gradient(2px 2px at 20px 30px, #ffffff, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 40px 70px, rgba(255,182,193,0.85), rgba(0,0,0,0)),
+        radial-gradient(1.5px 1.5px at 90px 40px, #fff, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 160px 120px, rgba(244,63,107,0.95), rgba(0,0,0,0)),
+        radial-gradient(1.5px 1.5px at 230px 190px, #fff, rgba(0,0,0,0));
+      background-repeat: repeat;
+      background-size: 140% 140%, 140% 140%, 140% 140%, 250px 250px, 300px 300px, 200px 200px, 350px 350px, 400px 400px;
+      animation: atmosphericMove 18s ease-in-out infinite;
+      color: #fff5f8;
+    }
+
+    /* REALISTIC 3D VOXEL PERSPECTIVE */
+    .mc-character-stage {
+      perspective: 1200px;
+    }
+
+    @keyframes realisticFloat {
+      0%, 100% { transform: translateY(0px) rotateY(-14deg) rotateX(2deg); }
+      50% { transform: translateY(-14px) rotateY(-4deg) rotateX(-2deg); }
+    }
+
+    @keyframes realisticHairBreeze {
+      0%, 100% { transform: rotateZ(0deg) skewY(0deg); }
+      50% { transform: rotateZ(-5deg) skewY(-2deg); }
+    }
+
+    @keyframes eyeBlink {
+      0%, 94%, 98%, 100% { transform: scaleY(1); }
+      96% { transform: scaleY(0.1); }
+    }
+
+    .mc-3d-rig {
+      transform-style: preserve-3d;
+      animation: realisticFloat 5.5s ease-in-out infinite;
+    }
+
+    .hair-breeze {
+      transform-origin: top right;
+      animation: realisticHairBreeze 4s ease-in-out infinite;
+    }
+
+    .mc-eye-blink {
+      transform-origin: center;
+      animation: eyeBlink 4.5s ease-in-out infinite;
+    }
+
+    .voxel-block {
+      transform-style: preserve-3d;
+      box-shadow: inset 2px 2px 0px rgba(255,255,255,0.25), inset -4px -4px 0px rgba(0,0,0,0.45);
+    }
+
+    .burst-particle {
+      position: absolute;
+      pointer-events: none;
+      animation: popParticle 0.8s ease-out forwards;
+    }
+
+    @keyframes popParticle {
+      0% {
+        transform: translate(-50%, -50%) scale(0.5);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(var(--dx), var(--dy)) scale(1.4);
+        opacity: 0;
+      }
+    }
+
+    @keyframes pulseAura {
+      0%, 100% { transform: scale(0.97); opacity: 0.7; }
+      50% { transform: scale(1.05); opacity: 1; }
+    }
+
+    @keyframes scanSweep {
+      0% { top: 12%; opacity: 0.2; }
+      50% { top: 84%; opacity: 0.9; }
+      100% { top: 12%; opacity: 0.2; }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+
+    .shake-animation {
+      animation: shake 0.4s ease-in-out;
+    }
+
+    .scanner-aura { animation: pulseAura 2.8s ease-in-out infinite; }
+    .scanner-beam { animation: scanSweep 2.4s ease-in-out infinite; }
+
+    @keyframes fadeSlideIn {
+      0% { opacity: 0; transform: translateY(18px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .card-enter {
+      animation: fadeSlideIn 0.45s ease-out forwards;
+    }
+
+    .btn-coral {
+      background: linear-gradient(135deg, #ff6b81 0%, #f43f6b 55%, #d92658 100%);
+      box-shadow: 0 8px 24px -4px rgba(244, 63, 107, 0.48);
+      transition: transform 0.18s ease, filter 0.2s ease;
+    }
+
+    .btn-coral:hover { filter: brightness(1.08); }
+    .btn-coral:active { transform: scale(0.96); }
+
+    .btn-secondary-dark {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 182, 204, 0.2);
+    }
+  </style>
+</head>
+
+<body class="relative flex flex-col justify-between min-h-screen">
+
+  <!-- Main Container -->
+  <main class="relative z-10 flex-1 flex flex-col items-center justify-center p-4 sm:p-6 max-w-lg mx-auto w-full">
+    
+    <!-- Header Title -->
+    <header class="text-center mb-6">
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-pink-300 via-yellow-200 to-pink-300 tracking-wide">
+        چیروکا دزیکەر justmafaی
+      </h1>
+    </header>
+
+    <!-- LOCK SCREEN SECTION -->
+    <section id="lock-screen" class="w-full flex flex-col items-center justify-center">
+      <div class="relative w-full bg-gradient-to-b from-[#2a0e24]/90 to-[#180614]/95 border border-pink-400/30 rounded-3xl p-6 sm:p-8 shadow-[0_20px_50px_rgba(0,0,0,0.8)] backdrop-blur-md flex flex-col items-center text-center">
+        
+        <p class="text-sm sm:text-base text-pink-200/90 mb-6 font-medium">
+          بۆ ڤەکرنا دەرگەهی، پەنجەمۆرا خۆ دانە سەر شوێنا دیارکری 🔐
+        </p>
+
+        <!-- FINGERPRINT SCANNER BUTTON -->
+        <div class="relative flex flex-col items-center justify-center my-4">
+          <!-- Outer Pulse Ring -->
+          <div class="scanner-aura absolute w-36 h-36 rounded-full border-2 border-pink-500/30"></div>
+          
+          <button id="fingerprint-btn" type="button" class="relative w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-gradient-to-b from-pink-950/80 to-purple-950/90 border-2 border-pink-400/50 flex items-center justify-center shadow-[0_0_30px_rgba(244,63,107,0.3)] cursor-pointer outline-none touch-none overflow-hidden group">
+            
+            <!-- SVG Progress Circle -->
+            <svg class="absolute inset-0 w-full h-full transform -rotate-90" viewBox="0 0 140 140">
+              <circle cx="70" cy="70" r="64" stroke="rgba(255, 255, 255, 0.1)" stroke-width="6" fill="none" />
+              <circle id="progress-ring-circle" cx="70" cy="70" r="64" stroke="#ff4d6d" stroke-width="6" fill="none" stroke-dasharray="402.12" stroke-dashoffset="402.12" stroke-linecap="round" class="transition-all duration-75" />
+            </svg>
+
+            <!-- Scanning Line Effect -->
+            <div class="scanner-beam absolute inset-x-3 h-1 bg-gradient-to-r from-transparent via-pink-400 to-transparent shadow-[0_0_12px_#ff4d6d]"></div>
+
+            <!-- Fingerprint Icon SVG -->
+            <svg class="w-14 h-14 sm:w-16 sm:h-16 text-pink-400 group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3" d="M12 11c-1.657 0-3 1.343-3 3v2M12 7c-3.866 0-7 3.134-7 7v1M12 3c-6.075 0-11 4.925-11 11v1M15 14c0-1.657-1.343-3-3-3M19 15c0-3.866-3.134-7-7-7M23 15c0-6.075-4.925-11-11-11"></path>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Status Text -->
+        <p id="hold-status-text" class="mt-4 text-xs sm:text-sm font-medium text-pink-200/75 h-5 transition-all text-center">
+          are tuye takidi ….
+        </p>
+      </div>
+    </section>
+
+    <!-- STORY SLIDE SECTION (Hidden initially) -->
+    <section id="story-view" class="w-full hidden flex-col items-center">
+      <div id="story-card" class="w-full bg-gradient-to-b from-[#2a0e24]/90 to-[#180614]/95 border border-pink-400/30 rounded-3xl p-5 sm:p-7 shadow-[0_20px_50px_rgba(0,0,0,0.8)] backdrop-blur-md flex flex-col items-center">
+        
+        <!-- Illustration Frame -->
+        <div id="illustration-frame" class="w-full h-44 sm:h-52 rounded-2xl bg-black/40 border border-pink-500/20 overflow-hidden mb-5 flex items-center justify-center p-2">
+        </div>
+
+        <!-- Slide Content Text -->
+        <p id="slide-text" class="text-sm sm:text-base text-pink-100 leading-relaxed text-center min-h-[90px] flex items-center justify-center font-medium">
+        </p>
+
+        <!-- Slide Dots -->
+        <div id="dots-container" class="flex items-center justify-center gap-2 my-4">
+        </div>
+
+        <!-- Dynamic Navigation Buttons -->
+        <div id="nav-buttons" class="w-full mt-2">
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Realistic Minecraft Blonde Girl Character (3D Depth & Lighting) -->
+  <div class="mc-character-stage fixed left-3 bottom-3 sm:left-10 z-30 flex items-end pointer-events-none">
+    <div class="relative group pointer-events-auto flex flex-col items-center">
+      
+      <!-- Speech Bubble -->
+      <div class="mb-4 px-4 py-3 bg-gradient-to-r from-pink-950/95 via-purple-950/95 to-pink-950/95 border-2 border-yellow-400/90 text-yellow-300 font-mono text-xs sm:text-sm rounded-2xl shadow-[0_12px_35px_rgba(234,179,8,0.45)] backdrop-blur-md max-w-[270px] text-center transform -rotate-1 border-b-4">
+        haka ta viya payamake zh zindane bu shrika xu frekay klik bka 🥲💔
+      </div>
+
+      <!-- 3D Voxel Figure Rig -->
+      <div id="mc-character-btn" class="mc-3d-rig relative w-36 h-60 sm:w-44 sm:h-72 flex flex-col items-center cursor-pointer filter drop-shadow-[0_20px_25px_rgba(0,0,0,0.85)] transition-transform hover:scale-105">
+        
+        <!-- Ground Real Shadow -->
+        <div class="absolute -bottom-5 w-36 h-7 bg-black/70 rounded-full blur-lg"></div>
+
+        <!-- BACK HAIR (Long 3D Blonde Strands) -->
+        <div class="hair-breeze absolute top-3 -left-5 w-24 h-44 sm:w-28 sm:h-56 bg-gradient-to-b from-[#ffe169] via-[#fac710] to-[#ca8a04] border-2 border-black/80 rounded-b-xl z-0 voxel-block"></div>
+        <div class="hair-breeze absolute top-8 -left-8 w-10 h-48 bg-[#d97706] border-2 border-r-0 border-black/80 z-0 opacity-90"></div>
+
+        <!-- 3D HEAD BLOCK -->
+        <div class="relative z-20 w-24 h-24 sm:w-28 sm:h-28 bg-gradient-to-b from-[#ffe5d9] to-[#fcd5ce] border-3 border-black/80 rounded-sm voxel-block overflow-hidden">
+          
+          <!-- Front Bangs & Crown -->
+          <div class="absolute inset-x-0 top-0 h-9 bg-gradient-to-b from-[#fff3b0] to-[#f4d03f] border-b-3 border-black/70 flex justify-around">
+            <div class="w-3 h-11 bg-[#f4d03f] border-r border-black/40 transform rotate-6"></div>
+            <div class="w-4 h-12 bg-[#fac710] border-r border-black/40 transform -rotate-3"></div>
+            <div class="w-3 h-10 bg-[#f4d03f]"></div>
+          </div>
+          
+          <!-- Anime/Minecraft Eyes -->
+          <div class="mc-eye-blink absolute top-10 left-3.5 w-5 h-5 bg-white border-2 border-black/80 rounded-sm flex items-center justify-end overflow-hidden shadow-inner">
+            <div class="w-3 h-full bg-gradient-to-b from-[#3b82f6] to-[#1d4ed8] flex items-center justify-center">
+              <div class="w-1 h-1 bg-white rounded-full"></div>
+            </div>
+          </div>
+          <div class="mc-eye-blink absolute top-10 right-3.5 w-5 h-5 bg-white border-2 border-black/80 rounded-sm flex items-center justify-start overflow-hidden shadow-inner">
+            <div class="w-3 h-full bg-gradient-to-b from-[#3b82f6] to-[#1d4ed8] flex items-center justify-center">
+              <div class="w-1 h-1 bg-white rounded-full"></div>
+            </div>
+          </div>
+          
+          <!-- Soft Blush Cheeks -->
+          <div class="absolute top-16 left-3 w-4 h-2 bg-[#f43f5e]/40 rounded-sm blur-[1px]"></div>
+          <div class="absolute top-16 right-3 w-4 h-2 bg-[#f43f5e]/40 rounded-sm blur-[1px]"></div>
+
+          <!-- Cute Mouth -->
+          <div class="absolute top-17 inset-x-0 mx-auto w-3 h-1 bg-[#be123c] rounded-full"></div>
+        </div>
+
+        <!-- TORSO & DRESS (Layered Voxel Texture) -->
+        <div class="relative z-10 w-16 h-22 sm:w-20 sm:h-28 bg-gradient-to-b from-[#ff758f] via-[#ff4d6d] to-[#c9184a] border-3 border-t-0 border-black/80 rounded-b-md voxel-block flex flex-col items-center justify-between">
+          <!-- Collar Details -->
+          <div class="w-8 h-3 bg-white/90 border-b-2 border-black/60 rounded-b-sm"></div>
+          <!-- Belt -->
+          <div class="w-full h-4 bg-gradient-to-r from-[#800f2f] via-[#a4133c] to-[#800f2f] border-y-2 border-black/80 flex items-center justify-center">
+            <div class="w-3 h-3 bg-yellow-400 border border-black rounded-xs"></div>
+          </div>
+        </div>
+
+        <!-- 3D ARMS -->
+        <div class="absolute top-24 -left-5 sm:top-28 sm:-left-6 z-20 w-6 h-20 bg-gradient-to-b from-[#ff758f] 35% to-[#ffe5d9] border-3 border-black/80 rounded-sm voxel-block"></div>
+        <div class="absolute top-24 -right-5 sm:top-28 sm:-right-6 z-20 w-6 h-20 bg-gradient-to-b from-[#ff758f] 35% to-[#ffe5d9] border-3 border-black/80 rounded-sm voxel-block"></div>
+
+        <!-- LEGS & BOOTS -->
+        <div class="relative z-0 flex gap-1 -mt-1">
+          <div class="w-7 h-20 sm:h-24 bg-[#2b0916] border-3 border-black/80 rounded-b-sm voxel-block flex flex-col justify-end">
+            <div class="w-full h-7 bg-gradient-to-b from-[#111] to-[#000] border-t-2 border-pink-400"></div>
+          </div>
+          <div class="w-7 h-20 sm:h-24 bg-[#2b0916] border-3 border-black/80 rounded-b-sm voxel-block flex flex-col justify-end">
+            <div class="w-full h-7 bg-gradient-to-b from-[#111] to-[#000] border-t-2 border-pink-400"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="relative z-10 w-full py-3 text-center text-xs text-pink-200/40">
+    <span>❤️ شریکێێێێێ منننننن</span>
+  </footer>
+
+  <!-- EMAIL / MESSAGE MODAL -->
+  <div id="message-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="relative w-full max-w-md bg-gradient-to-b from-[#2c1122] to-[#160710] border-2 border-pink-400/40 rounded-3xl p-6 shadow-2xl card-enter">
+      <button id="close-modal-btn" type="button" class="absolute top-4 left-4 text-pink-300 hover:text-white text-xl font-bold p-1 cursor-pointer">✕</button>
+      
+      <div class="text-center mb-5">
+        <h3 class="text-lg font-bold text-pink-200 mb-1">📩 نڤێسنا نامەکێ بو خاتینا هیڤی</h3>
+        <p class="text-xs text-pink-300/70">ناما خو بنڤێسە دێ گەهیتە دەستێت وێ</p>
+      </div>
+
+      <form id="email-form" action="https://formspree.io/f/mdegvrod" method="POST" class="flex flex-col gap-4">
+        <div>
+          <label class="block text-xs text-pink-200/80 mb-1 font-medium">دەقێ نامەیێ ✍️:</label>
+          <textarea id="user-message" name="message" required rows="5" placeholder="ناما خو ل ڤێرێ بنڤێسە" class="w-full px-4 py-2.5 rounded-xl bg-white/10 border border-pink-300/30 text-white placeholder-pink-300/40 focus:outline-none focus:border-pink-400 text-sm resize-none"></textarea>
+        </div>
+
+        <p id="form-status-msg" class="hidden text-xs text-center font-medium rounded-xl py-2 px-3"></p>
+
+        <button id="send-btn" type="submit" class="btn-coral w-full py-3 rounded-xl font-semibold text-white text-sm shadow-lg flex items-center justify-center gap-2 mt-1 cursor-pointer">
+          <span>فڕێکرنا نامەیێ</span> 🚀
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    const STORY_SLIDES = [
+      {
+        text: "دبێژن بەرێ 3-4 ساڵا کەسەکێ بارنیاس و خۆشتڤی هەبوو ل باژێرەکێ دگۆتنێ justmstafa کو ڤی کەسی خاننیەک بۆ خۆ چێکربوو ل دۆماهیکا گوندی.",
+        renderIllustration: () => `
+          <svg class="w-full h-full" viewBox="0 0 100 100" fill="none">
+            <rect width="100" height="100" fill="#1e0b18" />
+            <path d="M50 15 L85 45 L15 45 Z" fill="#e63946" stroke="#fff" stroke-width="1.5" />
+            <rect x="25" y="45" width="50" height="40" fill="#f4a261" stroke="#fff" stroke-width="1.5" />
+            <rect x="42" y="60" width="16" height="25" fill="#e76f51" />
+            <rect x="30" y="52" width="10" height="10" fill="#e9c46a" />
+            <rect x="60" y="52" width="10" height="10" fill="#e9c46a" />
+            <circle cx="80" cy="20" r="4" fill="#fff" opacity="0.8" />
+          </svg>`
+      },
+      {
+        text: "ئەڤی کەسی گەلەک تەشقەلە ل خەلکێ دکرن و خانێ خو ژ کیس خوشمروڤا دروست دکر و گەلەک دزیکەر ژی بو دگەل شریکا خو یا هەبلەدین 🕊️✨",
+        renderIllustration: () => `
+          <svg class="w-full h-full" viewBox="0 0 100 100" fill="none">
+            <rect width="100" height="100" fill="#190614" />
+            <rect x="40" y="50" width="20" height="25" fill="#e76f51" rx="2" />
+            <circle cx="50" cy="40" r="8" fill="#ffe0bd" />
+            <path d="M42 34 L58 34" stroke="#f4d03f" stroke-width="3" />
+            <circle cx="30" cy="45" r="6" fill="#ffe0bd" />
+            <path d="M24 39 C24 30 36 30 36 39" fill="#f4d03f" />
+            <rect x="68" y="55" width="14" height="18" fill="#e9c46a" stroke="#fff" stroke-dasharray="2 2" />
+          </svg>`
+      },
+      {
+        text: "هیڤیا هەبلەدین و شریکێ وێ گەلەک پێکڤەبون و گەلەک دزی دکرن هەتا روژەکێ حوکمەتێ هەردو گرتین و رادەستی یاسایێ کرین. 🌹🫂",
+        renderIllustration: () => `
+          <svg class="w-full h-full" viewBox="0 0 100 100" fill="none">
+            <rect width="100" height="100" fill="#12040e" />
+            <path d="M20 20 L20 80 M40 20 L40 80 M60 20 L60 80 M80 20 L80 80" stroke="#8d99ae" stroke-width="3" />
+            <circle cx="35" cy="50" r="7" fill="#ffe0bd" opacity="0.7" />
+            <circle cx="65" cy="50" r="7" fill="#ffe0bd" opacity="0.7" />
+            <circle cx="45" cy="72" r="5" stroke="#ef233c" stroke-width="2" fill="none" />
+            <circle cx="55" cy="72" r="5" stroke="#ef233c" stroke-width="2" fill="none" />
+          </svg>`
+      },
+      {
+        text: "ژ وئ روژێ پئڤە من شریکێ خو دوبارە ل باژێری نەدیتەڤە چونکی هاتە گرتن و ئەس مامە بتنێ ئاخخخخ شریک دێ کەنگی هێیی تە ئەس کرمە دزیکەر و توژ باژێری دەرکەتی مخابن بو نەبونا سێرڤەری 💔",
+        renderIllustration: () => `
+          <svg class="w-full h-full" viewBox="0 0 100 100" fill="none">
+            <rect width="100" height="100" fill="#0d020a" />
+            <path d="M50 35 C50 30 40 20 30 30 C20 40 40 60 50 70 C60 60 80 40 70 30 C60 20 50 30 50 35 Z" fill="#d90429" opacity="0.4" />
+            <path d="M45 28 L58 48 L42 55 L55 72" stroke="#0d020a" stroke-width="3" />
+            <circle cx="50" cy="50" r="28" stroke="#ff4d6d" stroke-width="1.5" stroke-dasharray="4 4" fill="none" />
+            <text x="50" y="88" text-anchor="middle" fill="#ff4d6d" font-size="8" font-family="sans-serif">SERVER OFFLINE</text>
+          </svg>`
+      }
+    ];
+
+    let attemptCount = 0;
+    let holdAnimFrame = null;
+    let holdStartTime = null;
+    let isHolding = false;
+    let isUnlocked = false;
+    let currentSlideIndex = 0;
+    const HOLD_DURATION = 1400;
+
+    const lockSection = document.getElementById('lock-screen');
+    const storyView = document.getElementById('story-view');
+    const storyCard = document.getElementById('story-card');
+    const fingerprintBtn = document.getElementById('fingerprint-btn');
+    const progressRing = document.getElementById('progress-ring-circle');
+    const holdStatusText = document.getElementById('hold-status-text');
+
+    const totalDash = 402.12;
+
+    function setScannerProgress(ratio) {
+      if (!progressRing) return;
+      const clamped = Math.max(0, Math.min(1, ratio));
+      progressRing.style.strokeDashoffset = totalDash * (1 - clamped);
+    }
+
+    function startHold(e) {
+      if (e) e.preventDefault();
+      if (isUnlocked || isHolding) return;
+
+      isHolding = true;
+      holdStartTime = performance.now();
+
+      function animateProgress(now) {
+        if (!isHolding) return;
+        const elapsed = now - holdStartTime;
+        const ratio = elapsed / HOLD_DURATION;
+
+        if (ratio < 1) {
+          setScannerProgress(ratio);
+          holdAnimFrame = requestAnimationFrame(animateProgress);
+        } else {
+          setScannerProgress(1);
+          isHolding = false;
+          handleHoldComplete();
+        }
+      }
+
+      holdAnimFrame = requestAnimationFrame(animateProgress);
+    }
+
+    function cancelHold() {
+      if (!isHolding || isUnlocked) return;
+      isHolding = false;
+      if (holdAnimFrame) {
+        cancelAnimationFrame(holdAnimFrame);
+        holdAnimFrame = null;
+      }
+      setScannerProgress(0);
+    }
+
+    function handleHoldComplete() {
+      attemptCount++;
+
+      if (attemptCount < 3) {
+        failAttempt();
+      } else {
+        completeUnlock();
+      }
+    }
+
+    function spawnBurstParticles(x, y, isSuccess = false) {
+      const container = document.getElementById('lock-screen');
+      if (!container) return;
+
+      const count = isSuccess ? 20 : 10;
+      const colors = isSuccess ? ['#ff4d6d', '#ffd166', '#ff8fa3'] : ['#f43f75', '#ff85a1'];
+
+      for (let i = 0; i < count; i++) {
+        const p = document.createElement('div');
+        p.className = 'burst-particle';
+        const size = 6 + Math.random() * 8;
+        const angle = Math.random() * Math.PI * 2;
+        const dist = 30 + Math.random() * (isSuccess ? 90 : 45);
+
+        p.style.left = `${x}px`;
+        p.style.top = `${y}px`;
+        p.style.width = `${size}px`;
+        p.style.height = `${size}px`;
+        p.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+        p.style.borderRadius = '50%';
+        p.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+        p.style.setProperty('--dy', `${Math.sin(angle) * dist}px`);
+
+        container.appendChild(p);
+        setTimeout(() => p.remove(), 800);
+      }
+    }
+
+    function failAttempt() {
+      if (fingerprintBtn) {
+        const rect = fingerprintBtn.getBoundingClientRect();
+        spawnBurstParticles(rect.width / 2, rect.height / 2, false);
+      }
+
+      if (lockSection) {
+        lockSection.classList.remove('shake-animation');
+        void lockSection.offsetWidth;
+        lockSection.classList.add('shake-animation');
+      }
+
+      if (holdStatusText) {
+        holdStatusText.textContent = 'tukiiiiiiiii ❌';
+        holdStatusText.className = 'mt-4 text-xs sm:text-sm font-bold text-yellow-300 h-5 transition-all text-center';
+      }
+
+      setTimeout(() => {
+        if (!isUnlocked && !isHolding) {
+          setScannerProgress(0);
+          if (holdStatusText) {
+            holdStatusText.textContent = 'دوبارە پەنجەت ڕابگرە...';
+            holdStatusText.className = 'mt-4 text-xs sm:text-sm font-medium text-pink-200/75 h-5 transition-all text-center';
+          }
+        }
+      }, 1400);
+    }
+
+    function completeUnlock() {
+      isUnlocked = true;
+
+      if (fingerprintBtn) {
+        const rect = fingerprintBtn.getBoundingClientRect();
+        spawnBurstParticles(rect.width / 2, rect.height / 2, true);
+      }
+
+      if (holdStatusText) {
+        holdStatusText.textContent = 'ooooo justmstafaaaaaa 💖🔓';
+        holdStatusText.className = 'mt-4 text-xs sm:text-sm font-bold text-pink-300 h-5 transition-all text-center';
+      }
+
+      setTimeout(() => {
+        lockSection?.classList.add('hidden');
+        storyView?.classList.remove('hidden');
+        storyView?.classList.add('flex');
+        currentSlideIndex = 0;
+        renderSlide(currentSlideIndex);
+      }, 900);
+    }
+
+    function renderSlide(index) {
+      const slide = STORY_SLIDES[index];
+      if (!slide) return;
+
+      const frameEl = document.getElementById('illustration-frame');
+      const textEl = document.getElementById('slide-text');
+      const dotsEl = document.getElementById('dots-container');
+      const navEl = document.getElementById('nav-buttons');
+
+      if (storyCard) {
+        storyCard.classList.remove('card-enter');
+        void storyCard.offsetWidth;
+        storyCard.classList.add('card-enter');
+      }
+
+      if (frameEl) frameEl.innerHTML = slide.renderIllustration();
+      if (textEl) textEl.textContent = slide.text;
+
+      if (dotsEl) {
+        dotsEl.innerHTML = '';
+        STORY_SLIDES.forEach((_, idx) => {
+          const dotBtn = document.createElement('button');
+          dotBtn.type = 'button';
+          dotBtn.className = idx === index
+            ? 'w-6 h-2 rounded-full bg-pink-400 transition-all'
+            : 'w-2 h-2 rounded-full bg-pink-200/25 transition-all';
+          dotBtn.addEventListener('click', () => {
+            currentSlideIndex = idx;
+            renderSlide(currentSlideIndex);
+          });
+          dotsEl.appendChild(dotBtn);
+        });
+      }
+
+      if (navEl) {
+        if (index < STORY_SLIDES.length - 1) {
+          navEl.innerHTML = `
+            <div class="grid grid-cols-2 gap-3 w-full">
+              <button id="next-slide-btn" type="button" class="btn-coral py-3 px-4 rounded-2xl text-white font-semibold text-sm flex items-center justify-center gap-1.5 cursor-pointer">
+                <span>دیڤدا</span> &gt;
+              </button>
+              <button id="prev-slide-btn" type="button" class="btn-secondary-dark py-3 px-4 rounded-2xl text-pink-100 font-medium text-sm flex items-center justify-center gap-1.5 cursor-pointer ${index === 0 ? 'opacity-40 pointer-events-none' : ''}">
+                &lt; <span>زڤرین</span>
+              </button>
+            </div>
+          `;
+
+          document.getElementById('next-slide-btn')?.addEventListener('click', () => {
+            if (currentSlideIndex < STORY_SLIDES.length - 1) {
+              currentSlideIndex++;
+              renderSlide(currentSlideIndex);
+            }
+          });
+
+          document.getElementById('prev-slide-btn')?.addEventListener('click', () => {
+            if (currentSlideIndex > 0) {
+              currentSlideIndex--;
+              renderSlide(currentSlideIndex);
+            }
+          });
+        } else {
+          navEl.innerHTML = `
+            <button id="replay-btn" type="button" class="btn-coral w-full py-3.5 px-5 rounded-2xl text-white font-semibold text-sm flex items-center justify-center gap-2 cursor-pointer">
+              <span>تە ئەو دلە هەیە بخینیە ڤە💔؟</span> ↺
+            </button>
+          `;
+
+          document.getElementById('replay-btn')?.addEventListener('click', () => {
+            currentSlideIndex = 0;
+            renderSlide(currentSlideIndex);
+          });
+        }
+      }
+    }
+
+    // Touch & Mouse Event Listeners for Fingerprint
+    if (fingerprintBtn) {
+      fingerprintBtn.addEventListener('mousedown', startHold);
+      fingerprintBtn.addEventListener('mouseup', cancelHold);
+      fingerprintBtn.addEventListener('mouseleave', cancelHold);
+
+      fingerprintBtn.addEventListener('touchstart', startHold, { passive: false });
+      fingerprintBtn.addEventListener('touchend', cancelHold);
+      fingerprintBtn.addEventListener('touchcancel', cancelHold);
+    }
+
+    // Modal Event Listeners
+    const mcCharBtn = document.getElementById('mc-character-btn');
+    const messageModal = document.getElementById('message-modal');
+    const closeModalBtn = document.getElementById('close-modal-btn');
+    const emailForm = document.getElementById('email-form');
+
+    if (mcCharBtn && messageModal) {
+      mcCharBtn.addEventListener('click', () => {
+        const statusEl = document.getElementById('form-status-msg');
+        if (statusEl) {
+          statusEl.className = 'hidden text-xs text-center font-medium rounded-xl py-2 px-3';
+          statusEl.textContent = '';
+        }
+        messageModal.classList.remove('hidden');
+      });
+    }
+
+    if (closeModalBtn && messageModal) {
+      closeModalBtn.addEventListener('click', () => {
+        messageModal.classList.add('hidden');
+      });
+    }
+
+    if (messageModal) {
+      messageModal.addEventListener('click', (e) => {
+        if (e.target === messageModal) {
+          messageModal.classList.add('hidden');
+        }
+      });
+    }
+
+    if (emailForm) {
+      emailForm.addEventListener('submit', async function(e) {
+        e.preventDefault();
+        const textarea = document.getElementById('user-message');
+        const sendBtn = document.getElementById('send-btn');
+        const statusEl = document.getElementById('form-status-msg');
+        const msgText = textarea ? textarea.value.trim() : '';
+
+        if (!msgText) return;
+
+        if (sendBtn) sendBtn.disabled = true;
+        if (statusEl) {
+          statusEl.className = 'block text-xs text-center font-medium text-pink-200 bg-white/5 border border-pink-400/20 rounded-xl py-2 px-3';
+          statusEl.textContent = 'نامە دهێتە فڕێکرن... ⏳';
+        }
+
+        try {
+          const response = await fetch(emailForm.action, {
+            method: 'POST',
+            headers: {
+              'Accept': 'application/json',
+              'Content-Type': 'application/json'
+            },
+            body: JSON.stringify({
+              message: msgText,
+              _subject: 'نامەیەکا نوو ژ چیروکا دزیکەر justmafaی'
+            })
+          });
+
+          if (response.ok) {
+            if (textarea) textarea.value = '';
+            if (statusEl) {
+              statusEl.className = 'block text-xs text-center font-semibold text-emerald-300 bg-emerald-950/50 border border-emerald-400/30 rounded-xl py-2 px-3';
+              statusEl.textContent = 'ناما تە ب سەرکەفتی هاتە فڕێکرن! 💖';
+            }
+            setTimeout(() => {
+              messageModal?.classList.add('hidden');
+            }, 1400);
+          } else {
+            const errData = await response.json().catch(() => null);
+            throw new Error(errData?.error || 'Server error');
+          }
+        } catch (err) {
+          if (statusEl) {
+            statusEl.className = 'block text-xs text-center font-semibold text-rose-300 bg-rose-950/50 border border-rose-400/30 rounded-xl py-2 px-3';
+            statusEl.textContent = 'خەلەتییەک چێبوو د فڕێکرنێ دا، دووبارە هەول بدە! ❌';
+          }
+        } finally {
+          if (sendBtn) sendBtn.disabled = false;
+        }
+      });
+    }
+  </script>
+</body>
+</html>
