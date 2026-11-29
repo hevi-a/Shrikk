@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>چیروکا دزیکەر justmafaی</title>
+
+  <!-- Load Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Load Kurdish & Latin UI Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            kurdish: ['"Noto Naskh Arabic"', '"Inter"', 'sans-serif'],
+            sans: ['"Noto Naskh Arabic"', '"Inter"', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    * {
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    input, textarea, pre, code, .selectable-text {
+      user-select: text;
+    }
+
+    /* Animated Cinematic Dynamic Gradient & Glowing Atmosphere */
+    @keyframes atmosphericMove {
+      0% {
+        background-position: 0% 0%, 0% 0%, 0% 0%, 0px 0px, 0px 0px, 0px 0px, 0px 0px, 0px 0px;
+        filter: hue-rotate(0deg);
+      }
+      50% {
+        background-position: 100% 50%, 50% 100%, 80% 30%, 40px -50px, -30px 40px, 50px 20px, -40px -30px, 30px 60px;
+        filter: hue-rotate(16deg);
+      }
+      100% {
+        background-position: 0% 0%, 0% 0%, 0% 0%, 0px 0px, 0px 0px, 0px 0px, 0px 0px, 0px 0px;
+        filter: hue-rotate(0deg);
+      }
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+      font-family: 'Noto Naskh Arabic', 'Inter', sans-serif;
+      background-color: #05020a;
+      background-image:
+        radial-gradient(circle at 50% 20%, rgba(244, 63, 107, 0.24) 0%, transparent 55%),
+        radial-gradient(circle at 12% 82%, rgba(147, 51, 234, 0.22) 0%, transparent 48%),
+        radial-gradient(circle at 88% 68%, rgba(236, 72, 153, 0.20) 0%, transparent 52%),
+        radial-gradient(2px 2px at 20px 30px, #ffffff, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 40px 70px, rgba(255,182,193,0.85), rgba(0,0,0,0)),
+        radial-gradient(1.5px 1.5px at 90px 40px, #fff, rgba(0,0,0,0)),
+        radial-gradient(2px 2px at 160px 120px, rgba(244,63,107,0.95), rgba(0,0,0,0)),
+        radial-gradient(1.5px 1.5px at 230px 190px, #fff, rgba(0,0,0,0));
+      background-repeat: repeat;
+      background-size: 145% 145%, 145% 145%, 145% 145%, 250px 250px, 300px 300px, 200px 200px, 350px 350px, 400px 400px;
+      animation: atmosphericMove 18s ease-in-out infinite;
+      color: #fff5f8;
+    }
+
+    /* 3D Voxel Perspective Stage */
+    .mc-character-stage {
+      perspective: 1200px;
+    }
+
+    @keyframes realisticFloat {
+      0%, 100% { transform: translateY(0px) rotateY(-14deg) rotateX(2deg); }
+      50% { transform: translateY(-14px) rotateY(-4deg) rotateX(-2deg); }
+    }
+
+    @keyframes realisticHairBreeze {
+      0%, 100% { transform: rotateZ(0deg) skewY(0deg); }
+      50% { transform: rotateZ(-5deg) skewY(-2deg); }
+    }
+
+    @keyframes eyeBlink {
+      0%, 94%, 98%, 100% { transform: scaleY(1); }
+      96% { transform: scaleY(0.1); }
+    }
+
+    .mc-3d-rig {
+      transform-style: preserve-3d;
+      animation: realisticFloat 5.5s ease-in-out infinite;
+    }
+
+    .hair-breeze {
+      transform-origin: top right;
+      animation: realisticHairBreeze 4s ease-in-out infinite;
+    }
+
+    .mc-eye-blink {
+      transform-origin: center;
+      animation: eyeBlink 4.5s ease-in-out infinite;
+    }
+
+    .voxel-block {
+      transform-style: preserve-3d;
+      box-shadow: inset 2px 2px 0px rgba(255,255,255,0.25), inset -4px -4px 0px rgba(0,0,0,0.45);
+    }
+
+    .burst-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 60;
+      animation: popParticle 0.85s ease-out forwards;
+    }
+
+    @keyframes popParticle {
+      0% {
+        transform: translate(-50%, -50%) scale(0.5);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(var(--dx), var(--dy)) scale(1.45);
+        opacity: 0;
+      }
+    }
+
+    @keyframes pulseAura {
+      0%, 100% { transform: scale(0.97); opacity: 0.7; }
+      50% { transform: scale(1.05); opacity: 1; }
+    }
+
+    @keyframes scanSweep {
+      0% { top: 12%; opacity: 0.2; }
+      50% { top: 84%; opacity: 0.9; }
+      100% { top: 12%; opacity: 0.2; }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-8px); }
+      40%, 80% { transform: translateX(8px); }
+    }
+
+    .shake-animation {
+      animation: shake 0.4s ease-in-out;
+    }
+
+    .scanner-aura { animation: pulseAura 2.8s ease-in-out infinite; }
+    .scanner-beam { animation: scanSweep 2.4s ease-in-out infinite; }
+
+    @keyframes fadeSlideIn {
+      0% { opacity: 0; transform: translateY(18px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .card-enter {
+      animation: fadeSlideIn 0.45s ease-out forwards;
+    }
+
+    .btn-coral {
+      background: linear-gradient(135deg, #ff6b81 0%, #f43f6b 55%, #d92658 100%);
+      box-shadow: 0 8px 24px -4px rgba(244, 63, 107, 0.48);
+      transition: transform 0.18s ease, filter 0.2s ease;
+    }
+
+    .btn-coral:hover { filter: brightness(1.08); }
+    .btn-coral:active { transform: scale(0.96); }
+
+    .btn-secondary-dark {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 182, 204, 0.22);
+      transition: background 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-secondary-dark:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+
+    .btn-secondary-dark:active {
+      transform: scale(0.97);
+    }
+  </style>
+</head>
+
+<body class="relative flex flex-col justify-between min-h-screen">
+
+  <!-- Top Navigation Switcher -->
+  <div class="relative z-20 w-full max-w-4xl mx-auto px-4 pt-3 flex items-center justify-between gap-2">
+    <button id="nav-story-mode-btn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-pink-500/20 border border-pink-400/35 text-pink-200 hover:bg-pink-500/30 transition cursor-pointer">
+      📖 چیروکێ
+    </button>
+
+    <button id="nav-inbox-mode-btn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-medium bg-white/5 border border-pink-300/20 text-pink-200/85 hover:text-white hover:bg-white/10 transition cursor-pointer">
+      🔒 سندوقا نامەیان (#inbox)
+    </button>
+  </div>
+
+  <!-- Main Content Container -->
+  <main class="relative z-10 flex-1 flex flex-col items-center justify-center p-4 sm:p-6 max-w-2xl mx-auto w-full">
+
+    <!-- Header Title -->
+    <header class="text-center mb-6">
+      <h1 class="text-2xl sm:text-3xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-pink-300 via-yellow-200 to-pink-300 tracking-wide">
+        چیروکا دزیکەر justmafaی
+      </h1>
+    </header>
+
+    <!-- STORY MODE CONTAINER -->
+    <div id="story-mode-container" class="w-full max-w-lg flex flex-col items-center justify-center">
+
+      <!-- 3-STEP LOCK SCREEN -->
+      <section id="lock-screen" class="w-full flex flex-col items-center justify-center">
+        <div id="lock-card" class="relative w-full bg-gradient-to-b from-[#2a0e24]/90 to-[#180614]/95 border border-pink-400/30 rounded-3xl p-6 sm:p-8 shadow-[0_20px_50px_rgba(0,0,0,0.8)] backdrop-blur-md flex flex-col items-center text-center">
+
+          <p class="text-sm sm:text-base text-pink-200/90 mb-2 font-medium">
+            بۆ ڤەکرنا دەرگەهی، پەنجەمۆرا خۆ دانە سەر شوێنا دیارکری 🔐
+          </p>
+
+          <!-- 3-Step Indicator Pills -->
+          <div id="step-indicators" class="flex items-center justify-center gap-2 mb-5">
+            <span data-step-dot="0" class="w-7 h-2 rounded-full bg-pink-500 transition-all"></span>
+            <span data-step-dot="1" class="w-7 h-2 rounded-full bg-white/15 transition-all"></span>
+            <span data-step-dot="2" class="w-7 h-2 rounded-full bg-white/15 transition-all"></span>
+          </div>
+
+          <!-- Fingerprint Scanner Button -->
+          <div class="relative flex flex-col items-center justify-center my-3">
+            <div class="scanner-aura absolute w-36 h-36 rounded-full border-2 border-pink-500/30"></div>
+
+            <button id="fingerprint-btn" type="button" class="relative w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-gradient-to-b from-pink-950/80 to-purple-950/90 border-2 border-pink-400/50 flex items-center justify-center shadow-[0_0_30px_rgba(244,63,107,0.3)] cursor-pointer outline-none touch-none overflow-hidden group">
+
+              <svg class="absolute inset-0 w-full h-full transform -rotate-90" viewBox="0 0 140 140">
+                <circle cx="70" cy="70" r="64" stroke="rgba(255, 255, 255, 0.1)" stroke-width="6" fill="none" />
+                <circle id="progress-ring-circle" cx="70" cy="70" r="64" stroke="#ff4d6d" stroke-width="6" fill="none" stroke-dasharray="402.12" stroke-dashoffset="402.12" stroke-linecap="round" class="transition-all duration-75" />
+              </svg>
+
+              <div class="scanner-beam absolute inset-x-3 h-1 bg-gradient-to-r from-transparent via-pink-400 to-transparent shadow-[0_0_12px_#ff4d6d]"></div>
+
+              <svg class="w-14 h-14 sm:w-16 sm:h-16 text-pink-400 group-hover:scale-105 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.3" d="M12 11c-1.657 0-3 1.343-3 3v2M12 7c-3.866 0-7 3.134-7 7v1M12 3c-6.075 0-11 4.925-11 11v1M15 14c0-1.657-1.343-3-3-3M19 15c0-3.866-3.134-7-7-7M23 15c0-6.075-4.925-11-11-11"></path>
+              </svg>
+            </button>
+          </div>
+
+          <!-- Status Text -->
+          <p id="hold-status-text" class="mt-4 text-xs sm:text-sm font-medium text-pink-200/80 min-h-[24px] transition-all text-center">
+            قۆناغا ١ ژ ٣: پەنجەیا خۆ بگرە دا دەستپێبکەت...
+          </p>
+        </div>
+      </section>
+
+      <!-- STORY SLIDE SECTION -->
+      <section id="story-view" class="w-full hidden flex-col items-center">
+        <div id="story-card" class="w-full bg-gradient-to-b from-[#2a0e24]/90 to-[#180614]/95 border border-pink-400/30 rounded-3xl p-5 sm:p-7 shadow-[0_20px_50px_rgba(0,0,0,0.8)] backdrop-blur-md flex flex-col items-center">
+
+          <!-- Illustration Frame -->
+          <div id="illustration-frame" class="w-full h-44 sm:h-52 rounded-2xl bg-black/40 border border-pink-500/20 overflow-hidden mb-5 flex items-center justify-center p-2">
+          </div>
+
+          <!-- Slide Content Text -->
+          <p id="slide-text" class="text-sm sm:text-base text-pink-100 leading-relaxed text-center min-h-[90px] flex items-center justify-center font-medium">
+          </p>
+
+          <!-- Slide Dots -->
+          <div id="dots-container" class="flex items-center justify-center gap-2 my-4">
+          </div>
+
+          <!-- Dynamic Navigation Buttons -->
+          <div id="nav-buttons" class="w-full mt-2">
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- PRIVATE INBOX & SETUP GUIDE VIEW (#inbox) -->
+    <section id="inbox-view" class="w-full hidden flex-col items-center">
+      <div class="w-full bg-gradient-to-b from-[#2a0e24]/92 to-[#180614]/95 border border-pink-400/30 rounded-3xl p-5 sm:p-7 shadow-[0_20px_50px_rgba(0,0,0,0.85)] backdrop-blur-md card-enter">
+
+        <!-- PIN LOCK GATE -->
+        <div id="inbox-pin-gate" class="flex flex-col items-center text-center py-4">
+          <div class="w-14 h-14 rounded-2xl bg-pink-500/15 border border-pink-400/35 flex items-center justify-center text-2xl mb-3">
+            🔐
+          </div>
+          <h2 class="text-lg font-bold text-pink-100 mb-1">چوونا ژوور بۆ سندوقا نامەیان</h2>
+          <p class="text-xs text-pink-200/75 mb-4">کۆدا نهێنی (PIN) بنڤێسە بۆ بینینا نامەیان و رێکخستنان (بنەڕەتی: <span class="font-mono text-yellow-300">2026</span>)</p>
+
+          <form id="inbox-pin-form" class="w-full max-w-xs flex flex-col gap-3">
+            <input
+              id="inbox-pin-input"
+              type="password"
+              inputmode="numeric"
+              required
+              placeholder="کۆدا PIN بنڤێسە..."
+              class="w-full px-4 py-2.5 rounded-xl bg-white/10 border border-pink-300/30 text-white text-center tracking-widest placeholder-pink-300/40 focus:outline-none focus:border-pink-400 text-sm"
+            />
+            <p id="inbox-pin-error" class="hidden text-xs text-rose-300 bg-rose-950/50 border border-rose-500/30 rounded-xl py-1.5 px-3">
+              کۆدا PIN خەلەتە، دووبارە هەول بدە.
+            </p>
+            <button type="submit" class="btn-coral w-full py-2.5 rounded-xl text-white font-semibold text-sm cursor-pointer">
+              ڤەکرنا سندوقێ
+            </button>
+          </form>
+        </div>
+
+        <!-- UNLOCKED INBOX CONTENT -->
+        <div id="inbox-unlocked-panel" class="hidden flex-col gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-pink-400/20">
+            <div>
+              <h2 class="text-lg font-bold text-pink-100">📥 سندوقا نامەیێن خاتینا هیڤی</h2>
+              <p id="storage-mode-badge" class="text-[11px] text-pink-200/75 mt-0.5"></p>
+            </div>
+            <div class="flex items-center gap-2">
+              <button id="refresh-messages-btn" type="button" class="btn-secondary-dark px-3 py-1.5 rounded-xl text-xs text-pink-100 cursor-pointer">
+                🔄 نوێکرن
+              </button>
+              <button id="lock-inbox-btn" type="button" class="btn-secondary-dark px-3 py-1.5 rounded-xl text-xs text-rose-200 cursor-pointer">
+                🔒 قفل کرن
+              </button>
+            </div>
+          </div>
+
+          <!-- Sub-tabs: Messages vs Setup & Notification Guide -->
+          <div class="grid grid-cols-2 gap-2 bg-black/35 p-1 rounded-2xl border border-pink-400/20">
+            <button id="tab-messages-btn" type="button" class="py-2 rounded-xl text-xs font-bold bg-pink-500/30 text-white border border-pink-400/40 transition cursor-pointer">
+              💌 نامەیێن هاتی
+            </button>
+            <button id="tab-setup-btn" type="button" class="py-2 rounded-xl text-xs font-semibold text-pink-200/75 hover:text-white transition cursor-pointer">
+              ⚙️ رێنمایی و ئاگەهداری (Resend)
+            </button>
+          </div>
+
+          <!-- TAB 1: MESSAGES LIST -->
+          <div id="tab-messages-panel" class="flex flex-col gap-3">
+            <div id="inbox-status-banner" class="hidden text-xs rounded-xl px-3.5 py-2.5 border"></div>
+
+            <div id="messages-list" class="flex flex-col gap-3 max-h-[400px] overflow-y-auto pr-1">
+            </div>
+          </div>
+
+          <!-- TAB 2: SETUP & NOTIFICATION GUIDE (NO FORMSPREE LIMITS) -->
+          <div id="tab-setup-panel" class="hidden flex-col gap-4 text-xs">
+
+            <!-- Quick Live Test & Preview Box -->
+            <div class="p-4 rounded-2xl bg-pink-950/35 border border-pink-400/25 flex flex-col gap-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-sm text-yellow-200">🧪 تاقیکرنا ڕاستەوخۆ و پێشبینین (Live Test / Preview)</span>
+                <span class="px-2 py-0.5 rounded-full text-[10px] bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">بێ سنوور</span>
+              </div>
+              <p class="text-pink-200/80 leading-relaxed">
+                ئەڤ ئاپە بێی پێویستی ب پێش-رێکخستنێ کار دکەت: نامەیان د ناڤ Browser دا پاشەکەوت دکەت (یان د Supabase دا ئەگەر URL و Key دانی)، و پێشبینیا ئیمەیلا ئاگەهدارکەرێ نیشان ددەت ب بێی سنوورێ Formspree.
+              </p>
+              <div class="flex flex-wrap items-center gap-2 pt-1">
+                <button id="run-live-test-btn" type="button" class="btn-coral px-3.5 py-2 rounded-xl text-white font-semibold cursor-pointer">
+                  ⚡ ناردنا نامەکا تاقیکاری و پێشبینیا ئیمەیلی
+                </button>
+                <span id="live-test-feedback" class="text-emerald-300 font-medium"></span>
+              </div>
+
+              <!-- Live Email Notification Preview Card -->
+              <div id="email-preview-card" class="hidden mt-2 p-3.5 rounded-xl bg-black/55 border border-yellow-400/30 text-pink-100 space-y-1.5 selectable-text">
+                <div class="text-[11px] text-yellow-300 font-bold">✉️ پێشبینیا ئیمەیلا ئاگەهدارکەر (Resend Edge Function):</div>
+                <div class="text-[11px] text-pink-200/80">Subject: <span class="text-white font-mono">New Message for Lady Hivi — چیروکا دزیکەر justmafaی</span></div>
+                <div id="email-preview-body" class="text-xs text-white bg-white/5 p-2.5 rounded-lg border border-white/10 whitespace-pre-wrap"></div>
+              </div>
+            </div>
+
+            <!-- Supabase Credentials Config -->
+            <div class="p-4 rounded-2xl bg-black/35 border border-pink-400/20 flex flex-col gap-2.5">
+              <div class="font-bold text-sm text-pink-200">١. رێکخستنا Supabase (بۆ پاشەکەوتکرنا هەمیشەیی)</div>
+              <div>
+                <label class="block text-pink-200/80 mb-1">Supabase Project URL:</label>
+                <input id="sb-url-input" type="url" dir="ltr" placeholder="https://xxxx.supabase.co" class="w-full px-3 py-2 rounded-xl bg-white/10 border border-pink-300/25 text-white placeholder-pink-300/35 focus:outline-none focus:border-pink-400 font-mono" />
+              </div>
+              <div>
+                <label class="block text-pink-200/80 mb-1">Supabase Anon Public Key:</label>
+                <input id="sb-key-input" type="password" dir="ltr" placeholder="eyJhbGciOiJIUzI1NiIsInR5cCI6..." class="w-full px-3 py-2 rounded-xl bg-white/10 border border-pink-300/25 text-white placeholder-pink-300/35 focus:outline-none focus:border-pink-400 font-mono" />
+              </div>
+              <div>
+                <label class="block text-pink-200/80 mb-1">ناڤێ جدولێ (Table Name):</label>
+                <input id="sb-table-input" type="text" dir="ltr" placeholder="messages" class="w-full px-3 py-2 rounded-xl bg-white/10 border border-pink-300/25 text-white placeholder-pink-300/35 focus:outline-none focus:border-pink-400 font-mono" />
+              </div>
+              <div class="flex items-center justify-between gap-2 pt-1">
+                <button id="save-sb-config-btn" type="button" class="btn-coral px-4 py-2 rounded-xl text-white font-semibold cursor-pointer">
+                  پاشەکەوتکرنا رێکخستنان
+                </button>
+                <span id="sb-config-status" class="text-emerald-300 font-medium"></span>
+              </div>
+            </div>
+
+            <!-- Step-by-step SQL Schema -->
+            <div class="p-4 rounded-2xl bg-black/35 border border-pink-400/20 flex flex-col gap-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-sm text-pink-200">٢. کۆدا SQL بۆ دروستکرنا جدولێ د Supabase دا</span>
+                <button type="button" data-copy-target="sql-code-block" class="copy-snippet-btn px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-pink-100 text-[11px] cursor-pointer">
+                  کۆپی بکە
+                </button>
+              </div>
+              <pre id="sql-code-block" dir="ltr" class="p-3 rounded-xl bg-[#09040e] border border-white/10 text-[11px] text-emerald-200 overflow-x-auto font-mono leading-relaxed">create table if not exists public.messages (
+  id uuid primary key default gen_random_uuid(),
+  content text not null,
+  created_at timestamptz not null default now()
+);
+
+alter table public.messages enable row level security;
+
+create policy "Allow public insert messages"
+on public.messages for insert
+to anon
+with check (char_length(trim(content)) > 0);
+
+create policy "Allow public read messages"
+on public.messages for select
+to anon
+using (true);</pre>
+            </div>
+
+            <!-- Step-by-step Supabase Edge Function with Resend -->
+            <div class="p-4 rounded-2xl bg-black/35 border border-pink-400/20 flex flex-col gap-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-bold text-sm text-pink-200">٣. Supabase Edge Function ب Resend (بێ سنوورێ Formspree)</span>
+                <button type="button" data-copy-target="edge-fn-code-block" class="copy-snippet-btn px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-pink-100 text-[11px] cursor-pointer">
+                  کۆپی بکە
+                </button>
+              </div>
+              <p class="text-pink-200/75 leading-relaxed">
+                ل Supabase Dashboard ژ بەشێ <span class="font-mono text-yellow-200">Edge Functions</span> فۆنکشنەکێ ب ناڤێ <span class="font-mono text-yellow-200">notify-new-message</span> دروست بکە و <span class="font-mono text-yellow-200">RESEND_API_KEY</span> و <span class="font-mono text-yellow-200">NOTIFY_TO_EMAIL</span> د Secrets دا دانی، پاش Database Webhook ل سەر <span class="font-mono text-yellow-200">INSERT</span> د جدولێ <span class="font-mono text-yellow-200">messages</span> دا ببەستە پێ:
+              </p>
+              <pre id="edge-fn-code-block" dir="ltr" class="p-3 rounded-xl bg-[#09040e] border border-white/10 text-[11px] text-sky-200 overflow-x-auto font-mono leading-relaxed">import { serve } from "https://deno.land/std@0.168.0/http/server.ts";
+
+serve(async (req) => {
+  try {
+    const payload = await req.json();
+    const record = payload.record ?? payload;
+    const messageText = String(record.content ?? "").trim();
+
+    if (!messageText) {
+      return new Response(JSON.stringify({ error: "Empty message" }), { status: 400 });
+    }
+
+    const resendApiKey = Deno.env.get("RESEND_API_KEY");
+    const toEmail = Deno.env.get("NOTIFY_TO_EMAIL");
+    const fromEmail = Deno.env.get("RESEND_FROM_EMAIL") ?? "onboarding@resend.dev";
+
+    if (!resendApiKey || !toEmail) {
+      return new Response(JSON.stringify({ error: "Missing email secrets" }), { status: 500 });
+    }
+
+    const res = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: {
+        "Authorization": `Bearer ${resendApiKey}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        from: fromEmail,
+        to: [toEmail],
+        subject: "📩 نامەیەکا نوو بۆ خاتینا هیڤی — چیروکا دزیکەر justmafaی",
+        text: `نامەیەکا نوو هات:\n\n${messageText}\n\nکات: ${record.created_at ?? new Date().toISOString()}`,
+      }),
+    });
+
+    const data = await res.json();
+    return new Response(JSON.stringify({ ok: res.ok, data }), {
+      status: res.ok ? 200 : 502,
+      headers: { "Content-Type": "application/json" },
+    });
+  } catch (err) {
+    return new Response(JSON.stringify({ error: String(err) }), { status: 500 });
+  }
+});</pre>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 3D Voxel Character ("Hebladin" / "خاتینا هیڤی") -->
+  <div id="mc-character-stage" class="mc-character-stage fixed left-3 bottom-3 sm:left-10 z-30 flex items-end pointer-events-none">
+    <div class="relative group pointer-events-auto flex flex-col items-center">
+
+      <!-- Speech Bubble -->
+      <div class="mb-4 px-4 py-3 bg-gradient-to-r from-pink-950/95 via-purple-950/95 to-pink-950/95 border-2 border-yellow-400/90 text-yellow-300 font-mono text-xs sm:text-sm rounded-2xl shadow-[0_12px_35px_rgba(234,179,8,0.45)] backdrop-blur-md max-w-[270px] text-center transform -rotate-1 border-b-4">
+        haka ta viya payamake zh zindane bu shrika xu frekay klik bka 🥲💔
+      </div>
+
+      <!-- 3D Voxel Figure Rig -->
+      <div id="mc-character-btn" class="mc-3d-rig relative w-36 h-60 sm:w-44 sm:h-72 flex flex-col items-center cursor-pointer filter drop-shadow-[0_20px_25px_rgba(0,0,0,0.85)] transition-transform hover:scale-105">
+
+        <div class="absolute -bottom-5 w-36 h-7 bg-black/70 rounded-full blur-lg"></div>
+
+        <!-- BACK HAIR -->
+        <div class="hair-breeze absolute top-3 -left-5 w-24 h-44 sm:w-28 sm:h-56 bg-gradient-to-b from-[#ffe169] via-[#fac710] to-[#ca8a04] border-2 border-black/80 rounded-b-xl z-0 voxel-block"></div>
+        <div class="hair-breeze absolute top-8 -left-8 w-10 h-48 bg-[#d97706] border-2 border-r-0 border-black/80 z-0 opacity-90"></div>
+
+        <!-- 3D HEAD BLOCK -->
+        <div class="relative z-20 w-24 h-24 sm:w-28 sm:h-28 bg-gradient-to-b from-[#ffe5d9] to-[#fcd5ce] border-3 border-black/80 rounded-sm voxel-block overflow-hidden">
+          <div class="absolute inset-x-0 top-0 h-9 bg-gradient-to-b from-[#fff3b0] to-[#f4d03f] border-b-3 border-black/70 flex justify-around">
+            <div class="w-3 h-11 bg-[#f4d03f] border-r border-black/40 transform rotate-6"></div>
+            <div class="w-4 h-12 bg-[#fac710] border-r border-black/40 transform -rotate-3"></div>
+            <div class="w-3 h-10 bg-[#f4d03f]"></div>
+          </div>
+
+          <div class="mc-eye-blink absolute top-10 left-3.5 w-5 h-5 bg-white border-2 border-black/80 rounded-sm flex items-center justify-end overflow-hidden shadow-inner">
+            <div class="w-3 h-full bg-gradient-to-b from-[#3b82f6] to-[#1d4ed8] flex items-center justify-center">
+              <div class="w-1 h-1 bg-white rounded-full"></div>
+            </div>
+          </div>
+          <div class="mc-eye-blink absolute top-10 right-3.5 w-5 h-5 bg-white border-2 border-black/80 rounded-sm flex items-center justify-start overflow-hidden shadow-inner">
+            <div class="w-3 h-full bg-gradient-to-b from-[#3b82f6] to-[#1d4ed8] flex items-center justify-center">
+              <div class="w-1 h-1 bg-white rounded-full"></div>
+            </div>
+          </div>
+
+          <div class="absolute top-16 left-3 w-4 h-2 bg-[#f43f5e]/40 rounded-sm blur-[1px]"></div>
+          <div class="absolute top-16 right-3 w-4 h-2 bg-[#f43f5e]/40 rounded-sm blur-[1px]"></div>
+          <div class="absolute top-17 inset-x-0 mx-auto w-3 h-1 bg-[#be123c] rounded-full"></div>
+        </div>
+
+        <!-- TORSO & DRESS -->
+        <div class="relative z-10 w-16 h-22 sm:w-20 sm:h-28 bg-gradient-to-b from-[#ff758f] via-[#ff4d6d] to-[#c9184a] border-3 border-t-0 border-black/80 rounded-b-md voxel-block flex flex-col items-center justify-between">
+          <div class="w-8 h-3 bg-white/90 border-b-2 border-black/60 rounded-b-sm"></div>
+          <div class="w-full h-4 bg-gradient-to-r from-[#800f2f] via-[#a4133c] to-[#800f2f] border-y-2 border-black/80 flex items-center justify-center">
+            <div class="w-3 h-3 bg-yellow-400 border border-black rounded-xs"></div>
+          </div>
+        </div>
+
+        <!-- 3D ARMS -->
+        <div class="absolute top-24 -left-5 sm:top-28 sm:-left-6 z-20 w-6 h-20 bg-gradient-to-b from-[#ff758f] 35% to-[#ffe5d9] border-3 border-black/80 rounded-sm voxel-block"></div>
+        <div class="absolute top-24 -right-5 sm:top-28 sm:-right-6 z-20 w-6 h-20 bg-gradient-to-b from-[#ff758f] 35% to-[#ffe5d9] border-3 border-black/80 rounded-sm voxel-block"></div>
+
+        <!-- LEGS & BOOTS -->
+        <div class="relative z-0 flex gap-1 -mt-1">
+          <div class="w-7 h-20 sm:h-24 bg-[#2b0916] border-3 border-black/80 rounded-b-sm voxel-block flex flex-col justify-end">
+            <div class="w-full h-7 bg-gradient-to-b from-[#111] to-[#000] border-t-2 border-pink-400"></div>
+          </div>
+          <div class="w-7 h-20 sm:h-24 bg-[#2b0916] border-3 border-black/80 rounded-b-sm voxel-block flex flex-col justify-end">
+            <div class="w-full h-7 bg-gradient-to-b from-[#111] to-[#000] border-t-2 border-pink-400"></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="relative z-10 w-full py-3 text-center text-xs text-pink-200/40">
+    <span>❤️ شریکێێێێێ منننننن</span>
+  </footer>
+
+  <!-- MESSAGE MODAL -->
+  <div id="message-modal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="relative w-full max-w-md bg-gradient-to-b from-[#2c1122] to-[#160710] border-2 border-pink-400/40 rounded-3xl p-6 shadow-2xl card-enter">
+      <button id="close-modal-btn" type="button" class="absolute top-4 left-4 text-pink-300 hover:text-white text-xl font-bold p-1 cursor-pointer">✕</button>
+
+      <div class="text-center mb-5">
+        <h3 class="text-lg font-bold text-pink-200 mb-1">نڤێسنا نامەکێ بو خاتینا هیڤی</h3>
+        <p class="text-xs text-pink-300/75">ناما خو بنڤێسە دێ گەهیتە دەستێت وێ</p>
+      </div>
+
+      <form id="message-form" class="flex flex-col gap-4">
+        <div>
+          <label for="user-message" class="block text-xs text-pink-200/80 mb-1 font-medium">دەقێ نامەیێ ✍️:</label>
+          <textarea
+            id="user-message"
+            name="message"
+            required
+            rows="5"
+            placeholder="ناما خو ل ڤێرێ بنڤێسە"
+            class="w-full px-4 py-2.5 rounded-xl bg-white/10 border border-pink-300/30 text-white placeholder-pink-300/40 focus:outline-none focus:border-pink-400 text-sm resize-none"
+          ></textarea>
+        </div>
+
+        <p id="form-status-msg" class="hidden text-xs text-center font-medium rounded-xl py-2 px-3"></p>
+
+        <button id="send-btn" type="submit" class="btn-coral w-full py-3 rounded-xl font-semibold text-white text-sm shadow-lg flex items-center justify-center gap-2 mt-1 cursor-pointer">
+          <span>فڕێکرنا نامەیێ</span> 🚀
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // CONFIGURATION & STORAGE HELPERS
+    // =========================================================================
+    const SUPABASE_CONFIG = {
+      url: '',
+      anonKey: '',
+      table: 'messages'
+    };
+
+    const OWNER_PIN = '2026';
+    const LOCAL_MESSAGES_KEY = 'justmafa_messages_v1';
+    const LOCAL_SB_CONFIG_KEY = 'justmafa_supabase_config_v1';
+
+    function loadSavedSupabaseConfig() {
+      try {
+        const raw = localStorage.getItem(LOCAL_SB_CONFIG_KEY);
+        if (!raw) return { ...SUPABASE_CONFIG };
+        const parsed = JSON.parse(raw);
+        return {
+          url: (parsed.url || SUPABASE_CONFIG.url || '').trim().replace(/\/+$/, ''),
+          anonKey: (parsed.anonKey || SUPABASE_CONFIG.anonKey || '').trim(),
+          table: (parsed.table || SUPABASE_CONFIG.table || 'messages').trim()
+        };
+      } catch (err) {
+        return { ...SUPABASE_CONFIG };
+      }
+    }
+
+    function saveSupabaseConfig(cfg) {
+      const normalized = {
+        url: (cfg.url || '').trim().replace(/\/+$/, ''),
+        anonKey: (cfg.anonKey || '').trim(),
+        table: (cfg.table || 'messages').trim() || 'messages'
+      };
+      try {
+        localStorage.setItem(LOCAL_SB_CONFIG_KEY, JSON.stringify(normalized));
+      } catch (err) {
+        // Ignore storage quota errors
+      }
+      return normalized;
+    }
+
+    function isSupabaseConfigured(cfg) {
+      return Boolean(cfg && cfg.url && cfg.anonKey && cfg.url.startsWith('https://'));
+    }
+
+    function getLocalMessages() {
+      try {
+        const raw = localStorage.getItem(LOCAL_MESSAGES_KEY);
+        const list = raw ? JSON.parse(raw) : [];
+        return Array.isArray(list) ? list : [];
+      } catch (err) {
+        return [];
+      }
+    }
+
+    function saveLocalMessage(content) {
+      const list = getLocalMessages();
+      const record = {
+        id: 'local_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
+        content,
+        created_at: new Date().toISOString(),
+        storage: 'local'
+      };
+      list.unshift(record);
+      try {
+        localStorage.setItem(LOCAL_MESSAGES_KEY, JSON.stringify(list));
+      } catch (err) {
+        // Ignore storage quota errors
+      }
+      return record;
+    }
+
+    async function insertMessage(content) {
+      const cfg = loadSavedSupabaseConfig();
+      if (!isSupabaseConfigured(cfg)) {
+        const record = saveLocalMessage(content);
+        return { ok: true, storedIn: 'local', record };
+      }
+
+      const endpoint = `${cfg.url}/rest/v1/${encodeURIComponent(cfg.table)}`;
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'apikey': cfg.anonKey,
+          'Authorization': `Bearer ${cfg.anonKey}`,
+          'Prefer': 'return=representation'
+        },
+        body: JSON.stringify([{ content }])
+      });
+
+      if (!response.ok) {
+        const errText = await response.text().catch(() => '');
+        throw new Error(`Supabase HTTP ${response.status}: ${errText || 'Insert failed'}`);
+      }
+
+      const data = await response.json().catch(() => []);
+      const record = Array.isArray(data) && data[0] ? data[0] : { content, created_at: new Date().toISOString() };
+      return { ok: true, storedIn: 'supabase', record };
+    }
+
+    async function fetchMessages() {
+      const cfg = loadSavedSupabaseConfig();
+      const localList = getLocalMessages();
+
+      if (!isSupabaseConfigured(cfg)) {
+        return { source: 'local', messages: localList };
+      }
+
+      const endpoint = `${cfg.url}/rest/v1/${encodeURIComponent(cfg.table)}?select=*&order=created_at.desc`;
+      const response = await fetch(endpoint, {
+        method: 'GET',
+        headers: {
+          'apikey': cfg.anonKey,
+          'Authorization': `Bearer ${cfg.anonKey}`
+        }
+      });
+
+      if (!response.ok) {
+        const errText = await response.text().catch(() => '');
+        throw new Error(`Supabase HTTP ${response.status}: ${errText || 'Fetch failed'}`);
+      }
+
+      const remoteList = await response.json();
+      return {
+        source: 'supabase',
+        messages: Array.isArray(remoteList) ? remoteList : []
+      };
+    }
+
+    // =========================================================================
+    // PARTICLE BURST & SCREEN SHAKE EFFECTS
+    // =========================================================================
+    function spawnBurstParticles(originEl, count = 18) {
+      try {
+        const rect = originEl.getBoundingClientRect();
+        const cx = rect.left + rect.width / 2;
+        const cy = rect.top + rect.height / 2;
+        const symbols = ['💖', '✨', '💔', '⚡', '🌸'];
+
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+          const dist = 55 + Math.random() * 90;
+          const dx = Math.cos(angle) * dist + 'px';
+          const dy = Math.sin(angle) * dist + 'px';
+
+          const particle = document.createElement('span');
+          particle.className = 'burst-particle text-base select-none';
+          particle.textContent = symbols[i % symbols.length];
+          particle.style.left = cx + 'px';
+          particle.style.top = cy + 'px';
+          particle.style.setProperty('--dx', dx);
+          particle.style.setProperty('--dy', dy);
+
+          document.body.appendChild(particle);
+          setTimeout(() => particle.remove(), 900);
+        }
+      } catch (err) {
+        // Ignore particle errors on restricted viewports
+      }
+    }
+
+    function triggerScreenShake(el) {
+      if (!el) return;
+      el.classList.remove('shake-animation');
+      void el.offsetWidth;
+      el.classList.add('shake-animation');
+      setTimeout(() => el.classList.remove('shake-animation'), 450);
+    }
+
+    // =========================================================================
+    // 3-STEP HOLD-TO-UNLOCK FINGERPRINT AUTHENTICATION
+    // =========================================================================
+    const lockScreen = document.getElementById('lock-screen');
+    const lockCard = document.getElementById('lock-card');
+    const fingerprintBtn = document.getElementById('fingerprint-btn');
+    const progressCircle = document.getElementById('progress-ring-circle');
+    const holdStatusText = document.getElementById('hold-status-text');
+    const stepDots = document.querySelectorAll('[data-step-dot]');
+    const storyView = document.getElementById('story-view');
+
+    const TOTAL_STEPS = 3;
+    const HOLD_DURATION_MS = 900;
+    const RING_CIRCUMFERENCE = 2 * Math.PI * 64; // ~402.12
+
+    let currentStep = 0;
+    let isHolding = false;
+    let holdStartTime = 0;
+    let rafId = null;
+
+    function updateStepIndicators() {
+      stepDots.forEach((dot, idx) => {
+        if (idx < currentStep) {
+          dot.className = 'w-7 h-2 rounded-full bg-emerald-400 transition-all';
+        } else if (idx === currentStep) {
+          dot.className = 'w-7 h-2 rounded-full bg-pink-500 transition-all';
+        } else {
+          dot.className = 'w-7 h-2 rounded-full bg-white/15 transition-all';
+        }
+      });
+    }
+
+    function setRingProgress(fraction) {
+      const clamped = Math.max(0, Math.min(1, fraction));
+      progressCircle.style.strokeDashoffset = RING_CIRCUMFERENCE * (1 - clamped);
+    }
+
+    function completeStep() {
+      isHolding = false;
+      cancelAnimationFrame(rafId);
+      currentStep += 1;
+      setRingProgress(0);
+      spawnBurstParticles(fingerprintBtn, 16);
+      triggerScreenShake(lockCard);
+      updateStepIndicators();
+
+      if (currentStep >= TOTAL_STEPS) {
+        holdStatusText.textContent = 'دەرگەه ب سەرکەفتی هاتە ڤەکرن! ✨';
+        setTimeout(() => {
+          lockScreen.classList.add('hidden');
+          storyView.classList.remove('hidden');
+          storyView.classList.add('flex');
+          renderSlide(0);
+        }, 420);
+      } else {
+        holdStatusText.textContent = `قۆناغا ${currentStep} تەواو بوو! نۆکە قۆناغا ${currentStep + 1} ژ ${TOTAL_STEPS} بگرە...`;
+      }
+    }
+
+    function tickHold(now) {
+      if (!isHolding) return;
+      const elapsed = now - holdStartTime;
+      const progress = elapsed / HOLD_DURATION_MS;
+      setRingProgress(progress);
+
+      if (progress >= 1) {
+        completeStep();
+      } else {
+        rafId = requestAnimationFrame(tickHold);
+      }
+    }
+
+    function startHold(e) {
+      e.preventDefault();
+      if (currentStep >= TOTAL_STEPS) return;
+      isHolding = true;
+      holdStartTime = performance.now();
+      holdStatusText.textContent = `پەنجەیا خۆ بهێلە... قۆناغا ${currentStep + 1} ژ ${TOTAL_STEPS}`;
+      rafId = requestAnimationFrame(tickHold);
+    }
+
+    function cancelHold() {
+      if (!isHolding) return;
+      isHolding = false;
+      cancelAnimationFrame(rafId);
+      setRingProgress(0);
+      if (currentStep < TOTAL_STEPS) {
+        holdStatusText.textContent = `پەنجەیا خۆ بەردا! دووبارە بگرە بۆ قۆناغا ${currentStep + 1} ژ ${TOTAL_STEPS}`;
+      }
+    }
+
+    fingerprintBtn.addEventListener('mousedown', startHold);
+    fingerprintBtn.addEventListener('touchstart', startHold, { passive: false });
+    window.addEventListener('mouseup', cancelHold);
+    window.addEventListener('touchend', cancelHold);
+    window.addEventListener('touchcancel', cancelHold);
+
+    // =========================================================================
+    // STORY SLIDES & NAVIGATION
+    // =========================================================================
+    const storySlides = [
+      {
+        text: 'د جیهانەکا بلوک و ڕۆشناییێن شەڤێ دا، دزیکەرێ دلان "justmafa" (Justmstafa) ب سەر خاتینا هیڤی (Hebladin) دا هەڵکەفت.',
+        svg: `
+          <svg viewBox="0 0 320 150" class="w-full h-full">
+            <rect x="0" y="0" width="320" height="150" rx="12" fill="#1b091a" />
+            <rect x="45" y="42" width="44" height="64" rx="4" fill="#f43f6b" opacity="0.85" />
+            <rect x="231" y="42" width="44" height="64" rx="4" fill="#facc15" opacity="0.85" />
+            <text x="160" y="82" text-anchor="middle" fill="#fff1f5" font-size="26">⚔️💖</text>
+            <text x="160" y="114" text-anchor="middle" fill="#fbcfe8" font-size="12">Justmstafa &amp; Hebladin</text>
+          </svg>
+        `
+      },
+      {
+        text: 'هەر دەمێ ئەو پێکڤە دبوون، کەشوهەوایێ تاریکێ زیندانی و شەڤێ ب هیڤی و پێکەنینێن خاتینا هیڤی گەش دبوو.',
+        svg: `
+          <svg viewBox="0 0 320 150" class="w-full h-full">
+            <rect x="0" y="0" width="320" height="150" rx="12" fill="#140824" />
+            <circle cx="160" cy="66" r="36" fill="#ec4899" opacity="0.22" />
+            <text x="160" y="75" text-anchor="middle" fill="#fde047" font-size="28">👑✨</text>
+            <text x="160" y="116" text-anchor="middle" fill="#f5d0fe" font-size="12">خاتینا هیڤی</text>
+          </svg>
+        `
+      },
+      {
+        text: 'نوکە ژ پشت دیوارێن زیندانی، تو دشێی نامەیەکا ڕاستەوخۆ بنڤێسی دا بگەهیتە دەستێت خاتینا هیڤی.',
+        svg: `
+          <svg viewBox="0 0 320 150" class="w-full h-full">
+            <rect x="0" y="0" width="320" height="150" rx="12" fill="#230816" />
+            <rect x="95" y="34" width="130" height="72" rx="10" fill="#ffffff10" stroke="#fb7185" stroke-width="1.5" />
+            <text x="160" y="76" text-anchor="middle" fill="#fda4af" font-size="26">📩💔</text>
+            <text x="160" y="128" text-anchor="middle" fill="#fecdd3" font-size="12">نامەک بۆ خاتینا هیڤی</text>
+          </svg>
+        `
+      }
+    ];
+
+    let activeSlideIndex = 0;
+    const illustrationFrame = document.getElementById('illustration-frame');
+    const slideTextEl = document.getElementById('slide-text');
+    const dotsContainer = document.getElementById('dots-container');
+    const navButtonsEl = document.getElementById('nav-buttons');
+    const storyCardEl = document.getElementById('story-card');
+
+    function renderDots() {
+      dotsContainer.innerHTML = '';
+      storySlides.forEach((_, idx) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.setAttribute('aria-label', `Slide ${idx + 1}`);
+        dot.className = idx === activeSlideIndex
+          ? 'w-6 h-2 rounded-full bg-pink-400 transition-all cursor-pointer'
+          : 'w-2 h-2 rounded-full bg-white/25 hover:bg-white/40 transition-all cursor-pointer';
+        dot.addEventListener('click', () => renderSlide(idx));
+        dotsContainer.appendChild(dot);
+      });
+    }
+
+    function renderSlide(index) {
+      activeSlideIndex = Math.max(0, Math.min(storySlides.length - 1, index));
+      const slide = storySlides[activeSlideIndex];
+
+      storyCardEl.classList.remove('card-enter');
+      void storyCardEl.offsetWidth;
+      storyCardEl.classList.add('card-enter');
+
+      illustrationFrame.innerHTML = slide.svg;
+      slideTextEl.textContent = slide.text;
+      renderDots();
+
+      const isFirst = activeSlideIndex === 0;
+      const isLast = activeSlideIndex === storySlides.length - 1;
+
+      if (isLast) {
+        navButtonsEl.innerHTML = `
+          <div class="flex flex-col gap-2.5">
+            <button id="open-msg-from-story-btn" type="button" class="btn-coral w-full py-3 rounded-xl text-white font-bold text-sm cursor-pointer">
+              💌 نڤێسنا نامەکێ بو خاتینا هیڤی
+            </button>
+            <div class="flex items-center justify-between gap-2">
+              <button id="prev-slide-btn" type="button" class="btn-secondary-dark px-4 py-2.5 rounded-xl text-pink-100 text-xs sm:text-sm font-semibold cursor-pointer">
+                &lt; زڤرین
+              </button>
+              <button id="replay-story-btn" type="button" class="btn-secondary-dark flex-1 py-2.5 px-3 rounded-xl text-rose-200 text-xs sm:text-sm font-bold cursor-pointer">
+                تە ئەو دلە هەیە بخینیە ڤە💔؟
+              </button>
+            </div>
+          </div>
+        `;
+        document.getElementById('open-msg-from-story-btn')?.addEventListener('click', openMessageModal);
+        document.getElementById('prev-slide-btn')?.addEventListener('click', () => renderSlide(activeSlideIndex - 1));
+        document.getElementById('replay-story-btn')?.addEventListener('click', () => renderSlide(0));
+      } else {
+        navButtonsEl.innerHTML = `
+          <div class="flex items-center justify-between gap-3">
+            <button id="prev-slide-btn" type="button" ${isFirst ? 'disabled' : ''} class="btn-secondary-dark px-4 py-2.5 rounded-xl text-pink-100 text-xs sm:text-sm font-semibold ${isFirst ? 'opacity-40 cursor-not-allowed' : 'cursor-pointer'}">
+              &lt; زڤرین
+            </button>
+            <button id="next-slide-btn" type="button" class="btn-coral px-5 py-2.5 rounded-xl text-white text-xs sm:text-sm font-bold cursor-pointer">
+              دیڤدا &gt;
+            </button>
+          </div>
+        `;
+        document.getElementById('prev-slide-btn')?.addEventListener('click', () => {
+          if (!isFirst) renderSlide(activeSlideIndex - 1);
+        });
+        document.getElementById('next-slide-btn')?.addEventListener('click', () => {
+          renderSlide(activeSlideIndex + 1);
+        });
+      }
+    }
+
+    // =========================================================================
+    // MESSAGE MODAL & SUBMISSION
+    // =========================================================================
+    const messageModal = document.getElementById('message-modal');
+    const closeModalBtn = document.getElementById('close-modal-btn');
+    const messageForm = document.getElementById('message-form');
+    const userMessageInput = document.getElementById('user-message');
+    const formStatusMsg = document.getElementById('form-status-msg');
+    const sendBtn = document.getElementById('send-btn');
+    const mcCharacterBtn = document.getElementById('mc-character-btn');
+
+    function openMessageModal() {
+      formStatusMsg.classList.add('hidden');
+      formStatusMsg.textContent = '';
+      messageModal.classList.remove('hidden');
+      setTimeout(() => userMessageInput?.focus(), 60);
+    }
+
+    function closeMessageModal() {
+      messageModal.classList.add('hidden');
+    }
+
+    mcCharacterBtn?.addEventListener('click', openMessageModal);
+    closeModalBtn?.addEventListener('click', closeMessageModal);
+    messageModal?.addEventListener('click', (e) => {
+      if (e.target === messageModal) closeMessageModal();
+    });
+
+    messageForm?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const content = (userMessageInput?.value || '').trim();
+      if (!content) return;
+
+      sendBtn.disabled = true;
+      sendBtn.classList.add('opacity-70');
+      formStatusMsg.classList.add('hidden');
+
+      try {
+        const res = await insertMessage(content);
+        userMessageInput.value = '';
+        formStatusMsg.className = 'block text-xs text-center font-semibold text-emerald-300 bg-emerald-950/60 border border-emerald-400/35 rounded-xl py-2.5 px-3';
+        formStatusMsg.textContent = res.storedIn === 'supabase'
+          ? 'ناما تە ب سەرکەفتی هاتە پاشەکەوتکرن د Supabase دا! 💖'
+          : 'ناما تە ب سەرکەفتی هاتە پاشەکەوتکرن (دۆخێ لۆکاڵی — بێ سنوور)! 💖';
+
+        if (isInboxUnlocked) {
+          await loadAndRenderInbox();
+        }
+      } catch (err) {
+        formStatusMsg.className = 'block text-xs text-center font-semibold text-rose-300 bg-rose-950/60 border border-rose-500/35 rounded-xl py-2.5 px-3';
+        formStatusMsg.textContent = `کێشەیەک چێبوو د فڕێکرنێ دا: ${err.message || 'Unknown error'}`;
+      } finally {
+        sendBtn.disabled = false;
+        sendBtn.classList.remove('opacity-70');
+      }
+    });
+
+    // =========================================================================
+    // PRIVATE INBOX (#inbox) & SETUP / NOTIFICATION GUIDE
+    // =========================================================================
+    const storyModeContainer = document.getElementById('story-mode-container');
+    const inboxView = document.getElementById('inbox-view');
+    const navStoryModeBtn = document.getElementById('nav-story-mode-btn');
+    const navInboxModeBtn = document.getElementById('nav-inbox-mode-btn');
+
+    const inboxPinGate = document.getElementById('inbox-pin-gate');
+    const inboxPinForm = document.getElementById('inbox-pin-form');
+    const inboxPinInput = document.getElementById('inbox-pin-input');
+    const inboxPinError = document.getElementById('inbox-pin-error');
+    const inboxUnlockedPanel = document.getElementById('inbox-unlocked-panel');
+    const lockInboxBtn = document.getElementById('lock-inbox-btn');
+    const refreshMessagesBtn = document.getElementById('refresh-messages-btn');
+
+    const tabMessagesBtn = document.getElementById('tab-messages-btn');
+    const tabSetupBtn = document.getElementById('tab-setup-btn');
+    const tabMessagesPanel = document.getElementById('tab-messages-panel');
+    const tabSetupPanel = document.getElementById('tab-setup-panel');
+
+    const storageModeBadge = document.getElementById('storage-mode-badge');
+    const inboxStatusBanner = document.getElementById('inbox-status-banner');
+    const messagesListEl = document.getElementById('messages-list');
+
+    const sbUrlInput = document.getElementById('sb-url-input');
+    const sbKeyInput = document.getElementById('sb-key-input');
+    const sbTableInput = document.getElementById('sb-table-input');
+    const saveSbConfigBtn = document.getElementById('save-sb-config-btn');
+    const sbConfigStatus = document.getElementById('sb-config-status');
+
+    const runLiveTestBtn = document.getElementById('run-live-test-btn');
+    const liveTestFeedback = document.getElementById('live-test-feedback');
+    const emailPreviewCard = document.getElementById('email-preview-card');
+    const emailPreviewBody = document.getElementById('email-preview-body');
+
+    let isInboxUnlocked = false;
+
+    function switchTopView(viewName) {
+      if (viewName === 'inbox') {
+        storyModeContainer.classList.add('hidden');
+        inboxView.classList.remove('hidden');
+        inboxView.classList.add('flex');
+        if (window.location.hash !== '#inbox') {
+          history.replaceState(null, '', '#inbox');
+        }
+        syncInboxPinState();
+      } else {
+        inboxView.classList.add('hidden');
+        inboxView.classList.remove('flex');
+        storyModeContainer.classList.remove('hidden');
+        if (window.location.hash === '#inbox') {
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+      }
+    }
+
+    function syncInboxPinState() {
+      if (isInboxUnlocked) {
+        inboxPinGate.classList.add('hidden');
+        inboxUnlockedPanel.classList.remove('hidden');
+        inboxUnlockedPanel.classList.add('flex');
+        populateSupabaseConfigInputs();
+        loadAndRenderInbox();
+      } else {
+        inboxPinGate.classList.remove('hidden');
+        inboxUnlockedPanel.classList.add('hidden');
+        inboxUnlockedPanel.classList.remove('flex');
+      }
+    }
+
+    function switchInboxTab(tabName) {
+      if (tabName === 'setup') {
+        tabSetupBtn.className = 'py-2 rounded-xl text-xs font-bold bg-pink-500/30 text-white border border-pink-400/40 transition cursor-pointer';
+        tabMessagesBtn.className = 'py-2 rounded-xl text-xs font-semibold text-pink-200/75 hover:text-white transition cursor-pointer';
+        tabSetupPanel.classList.remove('hidden');
+        tabSetupPanel.classList.add('flex');
+        tabMessagesPanel.classList.add('hidden');
+      } else {
+        tabMessagesBtn.className = 'py-2 rounded-xl text-xs font-bold bg-pink-500/30 text-white border border-pink-400/40 transition cursor-pointer';
+        tabSetupBtn.className = 'py-2 rounded-xl text-xs font-semibold text-pink-200/75 hover:text-white transition cursor-pointer';
+        tabMessagesPanel.classList.remove('hidden');
+        tabSetupPanel.classList.add('hidden');
+        tabSetupPanel.classList.remove('flex');
+      }
+    }
+
+    function populateSupabaseConfigInputs() {
+      const cfg = loadSavedSupabaseConfig();
+      if (sbUrlInput) sbUrlInput.value = cfg.url;
+      if (sbKeyInput) sbKeyInput.value = cfg.anonKey;
+      if (sbTableInput) sbTableInput.value = cfg.table;
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function formatDate(isoStr) {
+      try {
+        const d = new Date(isoStr || Date.now());
+        if (Number.isNaN(d.getTime())) return String(isoStr || '');
+        return d.toLocaleString('ckb-IQ', {
+          year: 'numeric',
+          month: 'short',
+          day: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+      } catch (err) {
+        return String(isoStr || '');
+      }
+    }
+
+    async function loadAndRenderInbox() {
+      const cfg = loadSavedSupabaseConfig();
+      storageModeBadge.textContent = isSupabaseConfigured(cfg)
+        ? `دۆخێ ڕاستەوخۆ: Supabase (${cfg.table})`
+        : 'دۆخێ لۆکاڵی (Browser Storage — بێ سنوور و بێ پێویستی ب رێکخستن)';
+
+      inboxStatusBanner.classList.add('hidden');
+      messagesListEl.innerHTML = '<div class="text-center text-xs text-pink-200/70 py-6">بارکرنا نامەیان...</div>';
+
+      try {
+        const { source, messages } = await fetchMessages();
+        storageModeBadge.textContent = source === 'supabase'
+          ? `دۆخێ ڕاستەوخۆ: Supabase (${cfg.table}) • ${messages.length} نامە`
+          : `دۆخێ لۆکاڵی • ${messages.length} نامە`;
+
+        if (!messages.length) {
+          messagesListEl.innerHTML = `
+            <div class="text-center py-8 px-4 rounded-2xl bg-black/30 border border-pink-400/15 text-xs text-pink-200/70">
+              هێشتا چ نامەیەک نەهاتینە. دشێی ژ دوگما تاقیکاریێ د بەشێ رێنمایی دا نامەیەکێ بنێری.
+            </div>
+          `;
+          return;
+        }
+
+        messagesListEl.innerHTML = messages.map((msg, idx) => `
+          <article class="p-4 rounded-2xl bg-black/35 border border-pink-400/20 flex flex-col gap-2">
+            <div class="flex items-center justify-between gap-2 text-[11px] text-pink-300/75">
+              <span>#${messages.length - idx} • خاتینا هیڤی</span>
+              <span dir="ltr" class="font-mono">${escapeHtml(formatDate(msg.created_at))}</span>
+            </div>
+            <p class="text-sm text-pink-50 whitespace-pre-wrap leading-relaxed selectable-text">${escapeHtml(msg.content)}</p>
+          </article>
+        `).join('');
+      } catch (err) {
+        inboxStatusBanner.className = 'block text-xs rounded-xl px-3.5 py-2.5 border bg-rose-950/60 border-rose-500/35 text-rose-200';
+        inboxStatusBanner.textContent = `کێشە د خوێندنا Supabase دا: ${err.message}`;
+        const fallback = getLocalMessages();
+        if (fallback.length) {
+          messagesListEl.innerHTML = fallback.map((msg) => `
+            <article class="p-4 rounded-2xl bg-black/35 border border-pink-400/20 flex flex-col gap-2">
+              <div class="flex items-center justify-between gap-2 text-[11px] text-pink-300/75">
+                <span>لۆکاڵی</span>
+                <span dir="ltr" class="font-mono">${escapeHtml(formatDate(msg.created_at))}</span>
+              </div>
+              <p class="text-sm text-pink-50 whitespace-pre-wrap leading-relaxed selectable-text">${escapeHtml(msg.content)}</p>
+            </article>
+          `).join('');
+        } else {
+          messagesListEl.innerHTML = '';
+        }
+      }
+    }
+
+    navStoryModeBtn?.addEventListener('click', () => switchTopView('story'));
+    navInboxModeBtn?.addEventListener('click', () => switchTopView('inbox'));
+    window.addEventListener('hashchange', () => {
+      if (window.location.hash === '#inbox') {
+        switchTopView('inbox');
+      } else {
+        switchTopView('story');
+      }
+    });
+
+    inboxPinForm?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const entered = (inboxPinInput?.value || '').trim();
+      if (entered === OWNER_PIN) {
+        isInboxUnlocked = true;
+        inboxPinError.classList.add('hidden');
+        inboxPinInput.value = '';
+        syncInboxPinState();
+      } else {
+        inboxPinError.classList.remove('hidden');
+        triggerScreenShake(inboxPinForm);
+      }
+    });
+
+    lockInboxBtn?.addEventListener('click', () => {
+      isInboxUnlocked = false;
+      syncInboxPinState();
+    });
+
+    refreshMessagesBtn?.addEventListener('click', () => {
+      if (isInboxUnlocked) loadAndRenderInbox();
+    });
+
+    tabMessagesBtn?.addEventListener('click', () => switchInboxTab('messages'));
+    tabSetupBtn?.addEventListener('click', () => switchInboxTab('setup'));
+
+    saveSbConfigBtn?.addEventListener('click', () => {
+      saveSupabaseConfig({
+        url: sbUrlInput?.value || '',
+        anonKey: sbKeyInput?.value || '',
+        table: sbTableInput?.value || 'messages'
+      });
+      populateSupabaseConfigInputs();
+      if (sbConfigStatus) {
+        sbConfigStatus.textContent = 'هاتە پاشەکەوتکرن ✓';
+        setTimeout(() => { sbConfigStatus.textContent = ''; }, 2500);
+      }
+      loadAndRenderInbox();
+    });
+
+    runLiveTestBtn?.addEventListener('click', async () => {
+      const sampleText = 'سڵاو خاتینا هیڤی! ئەڤە نامەیەکا تاقیکارییە ب بێی سنوورێ Formspree ✨💖';
+      try {
+        const res = await insertMessage(sampleText);
+        if (liveTestFeedback) {
+          liveTestFeedback.textContent = res.storedIn === 'supabase'
+            ? 'د Supabase دا هاتە تۆمارکرن ✓'
+            : 'د سندوقێ دا هاتە تۆمارکرن ✓';
+        }
+        if (emailPreviewCard && emailPreviewBody) {
+          emailPreviewCard.classList.remove('hidden');
+          emailPreviewBody.textContent =
+            `To: your-email@example.com\n` +
+            `From: onboarding@resend.dev (via Supabase Edge Function)\n` +
+            `Message:\n${sampleText}`;
+        }
+        await loadAndRenderInbox();
+      } catch (err) {
+        if (liveTestFeedback) {
+          liveTestFeedback.textContent = `خەلەتی: ${err.message}`;
+        }
+      }
+    });
+
+    document.querySelectorAll('.copy-snippet-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const targetId = btn.getAttribute('data-copy-target');
+        const targetEl = targetId ? document.getElementById(targetId) : null;
+        if (!targetEl) return;
+
+        const text = targetEl.textContent || '';
+        const helper = document.createElement('textarea');
+        helper.value = text;
+        helper.setAttribute('readonly', '');
+        helper.style.position = 'fixed';
+        helper.style.left = '-9999px';
+        document.body.appendChild(helper);
+        helper.select();
+        try {
+          document.execCommand('copy');
+          const orig = btn.textContent;
+          btn.textContent = 'هاتە کۆپیکرن ✓';
+          setTimeout(() => { btn.textContent = orig; }, 1800);
+        } catch (err) {
+          // Ignore copy errors in restricted environments
+        } finally {
+          helper.remove();
+        }
+      });
+    });
+
+    // Initialize view based on URL hash
+    if (window.location.hash === '#inbox') {
+      switchTopView('inbox');
+    } else {
+      updateStepIndicators();
+    }
+  </script>
+</body>
+</html>
