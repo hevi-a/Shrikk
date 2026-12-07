@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="ckb" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>چیڕۆکا دزیکەر justmstafay - شێوازێ ڕاستەقینە</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Three.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- Supabase JS Client CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Import royal & romantic fonts */
+        @import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap');
+
+        body {
+            font-family: 'Noto Naskh Arabic', serif;
+            background-color: #07040e;
+            color: #f8fafc;
+    <title>چیڕۆکا دزیکەر justmafaی - شێوازێ ڕاستەقینە</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Three.js CDN -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <!-- Supabase JS Client CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Editorial & Literary Typography */
+        @import url('https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Naskh+Arabic:wght@400;600;700&display=swap');
+
+        body {
+            font-family: 'Noto Naskh Arabic', serif;
+            background-color: #090b10;
+            color: #f1f5f9;
+            overflow-x: hidden;
+            margin: 0;
+            padding: 0;
+        }
+
+        .editorial-font {
+            font-family: 'Amiri', serif;
+        }
+
+        /* Realistic Midnight Atmosphere & Warm Lantern Glow */
+        .realistic-bg {
+            position: fixed;
+            inset: 0;
+            z-index: -3;
+            background: radial-gradient(circle at 75% 18%, rgba(245, 158, 11, 0.14) 0%, transparent 42%),
+                        radial-gradient(circle at 20% 75%, rgba(30, 58, 138, 0.24) 0%, transparent 52%),
+                        radial-gradient(circle at 50% 45%, rgba(15, 23, 42, 0.85) 0%, #07090e 100%);
+        }
+
+        /* Subtle Film Grain / Dust Texture */
+        .ambient-grain {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.22) 0.8px, transparent 0);
+            background-size: 48px 48px;
+            opacity: 0.16;
+            pointer-events: none;
+        }
+
+        /* Realistic Frosted Slate Glass Surface */
+        .noir-card {
+            background: rgba(15, 20, 32, 0.78);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(148, 163, 184, 0.18);
+            box-shadow: 0 24px 55px rgba(0, 0, 0, 0.72),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.09);
+        }
+
+        .noir-pill {
+            background: rgba(15, 20, 32, 0.72);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(148, 163, 184, 0.16);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.45);
+        }
+
+        /* Warm Amber & Rose Primary Action Button */
+        .warm-btn {
+            background: linear-gradient(135deg, #d97706 0%, #be185d 100%);
+            box-shadow: 0 8px 22px rgba(217, 119, 6, 0.25);
+            transition: transform 0.2s ease, box-shadow 0.25s ease, filter 0.2s ease;
+        }
+
+        .warm-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 12px 26px rgba(190, 24, 93, 0.32);
+            filter: brightness(1.06);
+        }
+
+        .warm-btn:active {
+            transform: scale(0.98);
+        }
+
+        /* Fingerprint Scanner Styling */
+        .fingerprint-btn {
+            touch-action: none;
+            user-select: none;
+            -webkit-user-select: none;
+            background: radial-gradient(circle at 35% 30%, rgba(245, 158, 11, 0.16), rgba(15, 23, 42, 0.92));
+            box-shadow: 0 0 20px rgba(15, 23, 42, 0.6);
+        }
+
+        .fingerprint-active {
+            border-color: #f59e0b !important;
+            box-shadow: 0 0 28px rgba(245, 158, 11, 0.55), inset 0 0 14px rgba(245, 158, 11, 0.3);
+            transform: scale(1.05);
+        }
+
+        /* Smooth Page Turn / Fade */
+        .fade-slide {
+            animation: gentleFade 0.4s ease-out;
+        }
+
+        @keyframes gentleFade {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.6);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #475569;
+            border-radius: 999px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between items-center relative px-4 py-4">
+
+    <!-- Realistic Night & Lantern Atmosphere -->
+    <div class="realistic-bg"></div>
+    <div class="ambient-grain"></div>
+
+    <!-- Toast Notification Banner -->
+    <div id="toast-banner" class="fixed top-5 left-1/2 -translate-x-1/2 z-[70] hidden max-w-xs w-full px-4 py-3 rounded-2xl noir-card border border-amber-400/40 text-center text-xs font-semibold text-amber-200 shadow-2xl">
+        <span id="toast-message"></span>
+    </div>
+
+    <!-- Header Navigation -->
+    <header class="w-full max-w-md flex justify-between items-center py-3 px-4 noir-pill rounded-3xl">
+        <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-amber-400"></span>
+            <h1 class="text-base sm:text-lg font-bold editorial-font text-slate-100">
+                چیڕۆکا دزیکەر justmstafay
+            </h1>
+        </div>
+        <button onclick="toggleInbox()" class="text-xs bg-slate-800/80 hover:bg-slate-700/80 text-amber-200 px-3.5 py-2 rounded-2xl border border-slate-600/40 flex items-center gap-1.5 transition-all">
+            <i data-lucide="mail" class="w-3.5 h-3.5 text-amber-300"></i>
+            <span>#inbox</span>
+        </button>
+    </header>
+
+    <!-- Countdown Timer Widget (19 Days Countdown) -->
+    <div class="w-full max-w-md my-2 px-4 py-3 noir-pill rounded-2xl flex flex-col items-center justify-center border border-amber-500/30 shadow-lg">
+        <span class="text-[11px] text-amber-300/80 mb-1 font-medium flex items-center gap-1">
+            <i data-lucide="clock" class="w-3.5 h-3.5 text-amber-400"></i>
+            دەمێ مایی (١٩ ڕۆژ):
+        </span>
+        <div id="countdown-timer" class="text-sm font-mono font-bold text-amber-100 tracking-wider dir-ltr" dir="ltr">
+            19d 00h 00m 00s
+        </div>
+    </div>
+
+    <!-- Main Story Stage -->
+    <main class="w-full max-w-md my-auto py-4 flex flex-col items-center">
+        
+        <div id="story-card" class="w-full noir-card rounded-[2rem] p-5 sm:p-6 transition-all duration-300">
+            
+            <!-- 3D Scene Viewport -->
+            <div class="relative rounded-3xl overflow-hidden mb-5 border border-slate-700/60 bg-gradient-to-b from-slate-900 via-slate-950 to-black">
+                <div id="canvas-container" class="w-full h-[220px] relative cursor-grab active:cursor-grabbing"></div>
+                <div class="absolute bottom-2.5 left-3 right-3 flex justify-between items-center pointer-events-none">
+                    <span class="text-[10px] px-2.5 py-1 rounded-full bg-black/55 border border-white/10 text-slate-200 backdrop-blur-sm">
+                        دیمەنێ ٣D • ڕاکێشە بۆ گۆڕینا گۆشەی
+                    </span>
+                    <span class="text-[10px] px-2.5 py-1 rounded-full bg-black/55 border border-amber-400/20 text-amber-200/90 backdrop-blur-sm">
+                        شەڤا بێدەنگ
+                    </span>
+                </div>
+            </div>
+
+            <!-- Slide Content -->
+            <div id="slide-content" class="fade-slide text-center min-h-[125px] flex flex-col justify-center items-center px-1">
+                <h2 id="slide-title" class="text-2xl font-bold editorial-font text-amber-100 mb-2.5"></h2>
+                <p id="slide-text" class="text-slate-300 text-sm leading-7"></p>
+            </div>
+
+            <!-- Hold-to-Unlock Fingerprint Gate -->
+            <div id="unlock-container" class="hidden my-5 p-4 rounded-3xl bg-slate-950/60 border border-slate-700/60 flex flex-col items-center">
+                <p class="text-xs text-amber-200 mb-3 font-medium">پەنجەمۆرێ بگری دا دەرگەهـ ڤەبیت (٣ چرکە)</p>
+                <button id="fingerprint-btn" class="fingerprint-btn w-16 h-16 rounded-full border-2 border-slate-500/60 flex items-center justify-center text-amber-200 transition-all duration-200">
+                    <i data-lucide="fingerprint" class="w-8 h-8"></i>
+                </button>
+                <div class="w-40 bg-slate-900 border border-slate-800 h-2 rounded-full mt-3.5 overflow-hidden">
+                    <div id="unlock-progress" class="bg-gradient-to-r from-amber-500 to-rose-500 h-full w-0 transition-all duration-150"></div>
+                </div>
+            </div>
+
+            <!-- Navigation Footer -->
+            <div class="flex justify-between items-center mt-6 pt-4 border-t border-slate-800/90">
+                <button id="prev-btn" onclick="prevSlide()" class="bg-slate-800/80 hover:bg-slate-700/80 text-slate-200 border border-slate-700/60 px-4 py-2.5 rounded-2xl text-xs font-semibold transition-all">
+                    &lt; زڤرین
+                </button>
+                
+                <span id="slide-indicator" class="text-xs text-slate-300 font-mono bg-slate-900/90 px-3 py-1 rounded-full border border-slate-700/60">1 / 4</span>
+
+                <button id="next-btn" onclick="nextSlide()" class="warm-btn text-white px-5 py-2.5 rounded-2xl text-xs font-bold">
+                    دیڤدا &gt;
+                </button>
+            </div>
+        </div>
+
+        <!-- Secret Message Trigger Button -->
+        <button onclick="openMessageModal()" class="w-full mt-4 noir-pill hover:border-amber-400/35 text-slate-200 px-4 py-3 rounded-2xl text-xs font-semibold flex items-center justify-center gap-2 transition-all">
+            <i data-lucide="feather" class="w-4 h-4 text-amber-300"></i>
+            <span>هەکە تە ڤیا پەیامەکێ ژ زیندانێ بۆ شریکا خۆ فرێکەی کلیک بکە</span>
+        </button>
+    </main>
+
+    <!-- Modal: Send Secret Message -->
+    <div id="message-modal" class="fixed inset-0 bg-black/80 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+        <div class="noir-card w-full max-w-sm rounded-[2rem] p-6 relative fade-slide">
+            <button onclick="closeMessageModal()" class="absolute top-4 left-4 text-slate-400 hover:text-slate-100 transition-colors">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+            
+            <h3 class="text-xl font-bold editorial-font text-amber-100 mb-1 text-center">فڕێکرنا پەیاما نھێنی</h3>
+            <p class="text-xs text-slate-400 mb-4 text-center">Axx shrike mn bezha de ch bumn bezhi 😭😭😭</p>
+
+            <textarea id="msg-input" rows="4" placeholder="پەیاما خۆ لێرە بنڤێسە..." class="w-full bg-slate-950/80 border border-slate-700/70 rounded-2xl p-3.5 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-amber-400/70 mb-3 resize-none"></textarea>
+
+            <div id="modal-status" class="text-xs text-center mb-3 hidden"></div>
+
+            <button onclick="sendPrivateMessage()" id="send-msg-btn" class="w-full warm-btn text-white py-3 rounded-2xl font-bold text-sm flex items-center justify-center gap-2">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                <span>فڕێکرن</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal: Protected Inbox -->
+    <div id="inbox-modal" class="fixed inset-0 bg-black/85 backdrop-blur-lg z-50 hidden flex items-center justify-center p-4">
+        <div class="noir-card w-full max-w-md rounded-[2rem] p-6 flex flex-col max-h-[85vh] fade-slide">
+            
+            <div class="flex justify-between items-center mb-4 pb-3 border-b border-slate-800">
+                <div class="flex items-center gap-2">
+                    <i data-lucide="inbox" class="w-5 h-5 text-amber-300"></i>
+                    <h3 class="text-lg font-bold editorial-font text-amber-100">سندۆقا نامەیێن خاتینا هیڤی</h3>
+                </div>
+                <button onclick="toggleInbox()" class="text-slate-400 hover:text-slate-100 transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div id="inbox-auth" class="flex flex-col items-center justify-center py-8">
+                <div class="w-12 h-12 rounded-2xl bg-slate-800/80 border border-slate-700 flex items-center justify-center text-amber-300 mb-3">
+                    <i data-lucide="lock" class="w-6 h-6"></i>
+                </div>
+                <p class="text-xs text-slate-300 mb-3">haaa shrikkkkk ch7alaa.code.(shrik)</p>
+                <input type="password" id="inbox-pin" placeholder="PIN" class="w-36 text-center tracking-widest bg-slate-950/80 border border-slate-700 rounded-2xl py-2 px-3 text-slate-100 text-sm mb-3 focus:outline-none focus:border-amber-400">
+                <button onclick="unlockInbox()" class="warm-btn text-white px-6 py-2 rounded-2xl text-xs font-bold">
+                    ڤەکرن
+                </button>
+            </div>
+
+            <div id="inbox-content" class="hidden flex-1 overflow-y-auto space-y-3 pr-1">
+                <div id="inbox-status" class="text-xs text-slate-400 text-center py-2"></div>
+                <div id="messages-list" class="space-y-3"></div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="w-full max-w-md text-center py-2.5 text-xs text-slate-400 editorial-font tracking-wide">
+        ❤️ شریکێێێێێ منننننن
+    </footer>
+
+    <script>
+        // Backend & Notification Configuration
+        const SUPABASE_URL = "https://kxsifdirmladpqihqtgf.supabase.co";
+        const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imt4c2lmZGlybWxhZHBxaWhxdGdmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU5NzQxMjksImV4cCI6MjExMTU1MDEyOX0.GUcpdpv7URM8knrT8NhiCiotDJpTKE6ZeALvburGXts";
+        const RESEND_API_KEY = "re_RjXLQcyE_FYNdkZHRkC8vUuq3ttNuphj4";
+        const DESTINATION_EMAIL = "hevihaloo@gmail.com";
+
+        let supabaseClient = null;
+        let toastTimeout = null;
+
+        // Non-blocking UI toast helper
+        function showToast(msg) {
+            const banner = document.getElementById('toast-banner');
+            const textEl = document.getElementById('toast-message');
+            textEl.innerText = msg;
+            banner.classList.remove('hidden');
+            banner.classList.add('fade-slide');
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                banner.classList.add('hidden');
+            }, 2600);
+        }
+
+        // Safely initialize Supabase client
+        try {
+            if (window.supabase) {
+                supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+            }
+        } catch (err) {
+            console.error("Supabase initialization failed:", err);
+        }
+
+        // Story Chapters
+        const slides = [
+            {
+                title: "بەشا ئێکێ: دەستپێکا چیرۆکێ",
+                text: "Bari 10 ruzha shrike mn bryarda ko tshtake vasharti bumn bezhit bale b leburinva 💔💔💔.",
+                hasUnlock: false
+            },
+            {
+                title: "بەشا دووێ: دەرگەهێ نھێنی",
+                text: "Shrike mn hndi nama frekrn 7kmata hare pe 7asiya u rabu bgrtna shrike mn (justmstafay) bu jara 7000 re 💔😭",
+                hasUnlock: true
+            },
+            {
+                title: "بەشا سێیێ: پەیاما نەهێنی",
+                text: "Bale 7kmate o hami dadwara nazani ka chd dle dzikari da haya , ko btne aw namaka bu xatina hevi 💔😭",
+                hasUnlock: false
+            },
+            {
+                title: "دۆماهی",
+                text: "Bale l dimahike justmstafay bryar ya day pshti 20 ruzh darbaz dbn u azad dbit zh zindane bumn bezhit,,,,,, are tu bezhi aw chbitt ….??",
+                hasUnlock: false
+            }
+        ];
+
+        let currentSlide = 0;
+        let unlockStep = 0;
+        let holdTimer = null;
+
+        function updateSlide() {
+            const slide = slides[currentSlide];
+            const contentBox = document.getElementById('slide-content');
+
+            // Re-trigger fade transition smoothly
+            contentBox.classList.remove('fade-slide');
+            void contentBox.offsetWidth;
+            contentBox.classList.add('fade-slide');
+
+            document.getElementById('slide-title').innerText = slide.title;
+            document.getElementById('slide-text').innerText = slide.text;
+            document.getElementById('slide-indicator').innerText = `${currentSlide + 1} / ${slides.length}`;
+
+            const unlockContainer = document.getElementById('unlock-container');
+            if (slide.hasUnlock && unlockStep < 3) {
+                unlockContainer.classList.remove('hidden');
+            } else {
+                unlockContainer.classList.add('hidden');
+            }
+
+            const nextBtn = document.getElementById('next-btn');
+            if (currentSlide === slides.length - 1) {
+                nextBtn.innerText = "تە ئەو دلە هەیە بخینیە ڤە💔؟ ↺";
+            } else {
+                nextBtn.innerText = "دیڤدا >";
+            }
+
+            if (characterMesh) {
+                characterMesh.rotation.y += 0.85;
+            }
+        }
+
+        function nextSlide() {
+            if (slides[currentSlide].hasUnlock && unlockStep < 3) {
+                showToast("تکایە دەستپێکێ پەنجەمۆرێ بگری دا دەرباز ببیت!");
+                return;
+            }
+            if (currentSlide < slides.length - 1) {
+                currentSlide++;
+            } else {
+                currentSlide = 0;
+                unlockStep = 0;
+                document.getElementById('unlock-progress').style.width = '0%';
+            }
+            updateSlide();
+        }
+
+        function prevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updateSlide();
+            }
+        }
+
+        // Fingerprint Hold-to-Unlock Logic
+        const fpBtn = document.getElementById('fingerprint-btn');
+        const progressBar = document.getElementById('unlock-progress');
+
+        function startHold(e) {
+            e.preventDefault();
+            if (unlockStep >= 3) return;
+
+            fpBtn.classList.add('fingerprint-active');
+            let progress = (unlockStep / 3) * 100;
+
+            if (holdTimer) clearInterval(holdTimer);
+            holdTimer = setInterval(() => {
+                progress += 5;
+                progressBar.style.width = `${Math.min(progress, 100)}%`;
+
+                if (progress >= ((unlockStep + 1) / 3) * 100) {
+                    unlockStep++;
+                    clearInterval(holdTimer);
+                    fpBtn.classList.remove('fingerprint-active');
+
+                    if (unlockStep >= 3) {
+                        progressBar.style.width = '100%';
+                        setTimeout(() => {
+                            document.getElementById('unlock-container').classList.add('hidden');
+                            nextSlide();
+                        }, 280);
+                    }
+                }
+            }, 50);
+        }
+
+        function endHold() {
+            fpBtn.classList.remove('fingerprint-active');
+            if (holdTimer) clearInterval(holdTimer);
+            progressBar.style.width = `${(unlockStep / 3) * 100}%`;
+        }
+
+        fpBtn.addEventListener('mousedown', startHold);
+        fpBtn.addEventListener('mouseup', endHold);
+        fpBtn.addEventListener('mouseleave', endHold);
+        fpBtn.addEventListener('touchstart', startHold, { passive: false });
+        fpBtn.addEventListener('touchend', endHold);
+
+        // Message Modal Controls
+        function openMessageModal() {
+            document.getElementById('message-modal').classList.remove('hidden');
+        }
+
+        function closeMessageModal() {
+            document.getElementById('message-modal').classList.add('hidden');
+            document.getElementById('modal-status').classList.add('hidden');
+        }
+
+        // Save Message to Supabase / REST / LocalStorage + Send Resend Email
+        async function sendPrivateMessage() {
+            const input = document.getElementById('msg-input');
+            const status = document.getElementById('modal-status');
+            const btn = document.getElementById('send-msg-btn');
+            const content = input.value.trim();
+
+            if (!content) {
+                status.innerText = "تکایە پەیاما خۆ بنڤێسە!";
+                status.className = "text-xs text-center mb-3 text-rose-400";
+                status.classList.remove('hidden');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.classList.add('opacity-60');
+            status.innerText = "د فرێکرنێ دا یە...";
+            status.className = "text-xs text-center mb-3 text-amber-200";
+            status.classList.remove('hidden');
+
+            let saved = false;
+
+            if (supabaseClient) {
+                try {
+                    const { error } = await supabaseClient.from('messages').insert([{ content }]);
+                    if (!error) saved = true;
+                } catch (e) {
+                    console.warn("Supabase SDK insert fallback:", e);
+                }
+            }
+
+            if (!saved) {
+                try {
+                    const res = await fetch(`${SUPABASE_URL}/rest/v1/messages`, {
+                        method: 'POST',
+                        headers: {
+                            'apikey': SUPABASE_ANON_KEY,
+                            'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+                            'Content-Type': 'application/json',
+                            'Prefer': 'return=minimal'
+                        },
+                        body: JSON.stringify({ content })
+                    });
+                    if (res.ok) saved = true;
+                } catch (e) {
+                    console.warn("REST API insert fallback:", e);
+                }
+            }
+
+            if (!saved) {
+                const localMsgs = JSON.parse(localStorage.getItem('messages') || '[]');
+                localMsgs.push({ content, created_at: new Date().toISOString() });
+                localStorage.setItem('messages', JSON.stringify(localMsgs));
+                saved = true;
+            }
+
+            try {
+                await fetch("https://api.resend.com/emails", {
+                    method: "POST",
+                    headers: {
+                        "Content-Type": "application/json",
+                        "Authorization": `Bearer ${RESEND_API_KEY}`
+                    },
+                    body: JSON.stringify({
+                        from: "JustMstafay App <onboarding@resend.dev>",
+                        to: [DESTINATION_EMAIL],
+                        subject: "💌 پەیامەکێ نوو ژ چیرۆکا دزیکەر JustMstafay هاتیە!",
+                        html: `<div style="font-family: sans-serif; direction: rtl; text-align: right; padding: 18px; background: #120724; color: #f8fafc; border-radius: 12px;"><h3 style="color: #fbbf24;">سندوقا نامەیێن خاتینا هیڤی 💌</h3><p style="font-size: 15px;">"${content}"</p></div>`
+                    })
+                });
+            } catch (e) {
+                console.warn("Resend request notice:", e);
+            }
+
+            btn.disabled = false;
+            btn.classList.remove('opacity-60');
+
+            if (saved) {
+                status.innerText = "پەیام ب سەرکەفتن هاتە فڕێکرن! ❤️";
+                status.className = "text-xs text-center mb-3 text-emerald-400";
+                input.value = "";
+                setTimeout(() => {
+                    closeMessageModal();
+                }, 1400);
+            } else {
+                status.innerText = "کێشەیەک ڕوودا د فڕێکرنێ دا.";
+                status.className = "text-xs text-center mb-3 text-rose-400";
+            }
+        }
+
+        function toggleInbox() {
+            const inboxModal = document.getElementById('inbox-modal');
+            if (inboxModal.classList.contains('hidden')) {
+                inboxModal.classList.remove('hidden');
+            } else {
+                inboxModal.classList.add('hidden');
+            }
+        }
+
+        async function unlockInbox() {
+            const pin = document.getElementById('inbox-pin').value;
+            if (pin.trim().toLowerCase() === "shrik") {
+                document.getElementById('inbox-auth').classList.add('hidden');
+                document.getElementById('inbox-content').classList.remove('hidden');
+                await loadMessages();
+            } else {
+                showToast("کۆدا تێپەڕبوونێ هەڵەیە!");
+            }
+        }
+
+        async function loadMessages() {
+            const listEl = document.getElementById('messages-list');
+            const statusEl = document.getElementById('inbox-status');
+            listEl.innerHTML = "";
+            statusEl.innerText = "د بارکرنا نامەیان دا یە...";
+
+            let messages = [];
+
+            if (supabaseClient) {
+                try {
+                    const { data, error } = await supabaseClient.from('messages').select('*').order('created_at', { ascending: false });
+                    if (!error && data) {
+                        messages = data;
+                    }
+                } catch (err) {
+                    console.warn("Error fetching SDK messages:", err);
+                }
+            }
+
+            if (messages.length === 0) {
+                try {
+                    const res = await fetch(`${SUPABASE_URL}/rest/v1/messages?select=*&order=created_at.desc`, {
+                        headers: {
+                            'apikey': SUPABASE_ANON_KEY,
+                            'Authorization': `Bearer ${SUPABASE_ANON_KEY}`
+                        }
+                    });
+                    if (res.ok) {
+                        messages = await res.json();
+                    }
+                } catch (e) {
+                    console.warn("Direct REST fetch inbox error:", e);
+                }
+            }
+
+            const localMsgs = JSON.parse(localStorage.getItem('messages') || '[]');
+            const allMessages = [...messages, ...localMsgs];
+
+            statusEl.innerText = "";
+
+            if (allMessages.length === 0) {
+                listEl.innerHTML = `<div class="text-center text-slate-400 text-xs py-6">هیچ نامەیەک ل ڤێرە نینە د ئێستادا</div>`;
+                return;
+            }
+
+            allMessages.forEach(msg => {
+                const dateStr = new Date(msg.created_at).toLocaleString('kmr-IQ', { dateStyle: 'short', timeStyle: 'short' });
+                const item = document.createElement('div');
+                item.className = "bg-slate-950/80 border border-slate-800 rounded-2xl p-3.5 shadow text-right";
+                item.innerHTML = `
+                    <p class="text-sm text-slate-100 mb-1 leading-relaxed">${msg.content}</p>
+                    <span class="text-[10px] text-amber-300/70 font-mono block text-left" dir="ltr">${dateStr}</span>
+                `;
+                listEl.appendChild(item);
+            });
+        }
+
+        // Three.js Realistic Character & Lantern Scene with Drag-to-Rotate
+        let scene, camera, renderer, characterGroup, lanternLight;
+        let isDragging3D = false;
+        let prevPointerX = 0;
+        let targetRotY = 0;
+
+        function init3D() {
+            const container = document.getElementById('canvas-container');
+            if (!container || !window.THREE) return;
+
+            const width = container.clientWidth || 320;
+            const height = container.clientHeight || 220;
+
+            scene = new THREE.Scene();
+            camera = new THREE.PerspectiveCamera(42, width / height, 0.1, 1000);
+            camera.position.set(0, 1.05, 3.8);
+            camera.lookAt(0, 0.35, 0);
+
+            renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+            renderer.setSize(width, height);
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            renderer.shadowMap.enabled = true;
+            renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+            container.appendChild(renderer.domElement);
+
+            // Soft moonlight & warm lantern lighting
+            const hemiLight = new THREE.HemisphereLight(0x93c5fd, 0x1e1b4b, 0.75);
+            scene.add(hemiLight);
+
+            const moonDirLight = new THREE.DirectionalLight(0xdbeafe, 0.85);
+            moonDirLight.position.set(-3, 4, 3);
+            moonDirLight.castShadow = true;
+            scene.add(moonDirLight);
+
+            lanternLight = new THREE.PointLight(0xf59e0b, 1.9, 8);
+            lanternLight.position.set(1.3, 0.9, 1.6);
+            scene.add(lanternLight);
+
+            // Ground disc for realistic contact shadow
+            const floorGeo = new THREE.CircleGeometry(1.35, 48);
+            const floorMat = new THREE.MeshStandardMaterial({
+                color: 0x0f172a,
+                roughness: 0.85,
+                metalness: 0.1
+            });
+            const floor = new THREE.Mesh(floorGeo, floorMat);
+            floor.rotation.x = -Math.PI / 2;
+            floor.position.y = -0.65;
+            floor.receiveShadow = true;
+            scene.add(floor);
+
+            characterGroup = new THREE.Group();
+
+            // Realistic rounded/proportioned character parts
+            const coatMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.65, metalness: 0.15 });
+            const scarfMat = new THREE.MeshStandardMaterial({ color: 0x9f1239, roughness: 0.7 });
+            const skinMat = new THREE.MeshStandardMaterial({ color: 0xf1c27d, roughness: 0.55 });
+            const hairMat = new THREE.MeshStandardMaterial({ color: 0x18181b, roughness: 0.8 });
+
+            // Coat torso
+            const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.32, 0.44, 0.82, 24), coatMat);
+            torso.position.y = -0.18;
+            torso.castShadow = true;
+            characterGroup.add(torso);
+
+            // Scarf collar
+            const scarf = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.08, 14, 28), scarfMat);
+            scarf.rotation.x = Math.PI / 2;
+            scarf.position.y = 0.22;
+            scarf.castShadow = true;
+            characterGroup.add(scarf);
+
+            // Head
+            const head = new THREE.Mesh(new THREE.SphereGeometry(0.34, 28, 28), skinMat);
+            head.position.y = 0.56;
+            head.castShadow = true;
+            characterGroup.add(head);
+
+            // Hair cap
+            const hair = new THREE.Mesh(
+                new THREE.SphereGeometry(0.355, 28, 28, 0, Math.PI * 2, 0, Math.PI * 0.58),
+                hairMat
+            );
+            hair.position.y = 0.58;
+            hair.rotation.x = -0.15;
+            hair.castShadow = true;
+            characterGroup.add(hair);
+
+            // Eyes
+            const eyeGeo = new THREE.SphereGeometry(0.036, 12, 12);
+            const eyeMat = new THREE.MeshStandardMaterial({ color: 0x090d16, roughness: 0.2 });
+            const leftEye = new THREE.Mesh(eyeGeo, eyeMat);
+            leftEye.position.set(-0.11, 0.56, 0.31);
+            const rightEye = new THREE.Mesh(eyeGeo, eyeMat);
+            rightEye.position.set(0.11, 0.56, 0.31);
+            characterGroup.add(leftEye, rightEye);
+
+            // Warm glowing lantern held beside character
+            const lanternFrame = new THREE.Mesh(
+                new THREE.CylinderGeometry(0.09, 0.11, 0.22, 12),
+                new THREE.MeshStandardMaterial({ color: 0x334155, metalness: 0.6, roughness: 0.35 })
+            );
+            lanternFrame.position.set(0.56, -0.05, 0.18);
+            lanternFrame.castShadow = true;
+
+            const lanternCore = new THREE.Mesh(
+                new THREE.SphereGeometry(0.065, 16, 16),
+                new THREE.MeshBasicMaterial({ color: 0xfbbf24 })
+            );
+            lanternCore.position.set(0.56, -0.05, 0.18);
+
+            characterGroup.add(lanternFrame, lanternCore);
+            scene.add(characterGroup);
+
+            // Pointer drag interaction for inspecting the 3D scene naturally
+            const domEl = renderer.domElement;
+            domEl.addEventListener('pointerdown', (e) => {
+                isDragging3D = true;
+                prevPointerX = e.clientX;
+            });
+            window.addEventListener('pointermove', (e) => {
+                if (!isDragging3D) return;
+                const deltaX = e.clientX - prevPointerX;
+                prevPointerX = e.clientX;
+                targetRotY += deltaX * 0.012;
+            });
+            window.addEventListener('pointerup', () => {
+                isDragging3D = false;
+            });
+
+            function animate() {
+                requestAnimationFrame(animate);
+                if (characterGroup) {
+                    if (!isDragging3D) {
+                        targetRotY += 0.004;
+                    }
+                    characterGroup.rotation.y += (targetRotY - characterGroup.rotation.y) * 0.08;
+                    characterGroup.position.y = Math.sin(Date.now() * 0.0022) * 0.03;
+                }
+                if (lanternLight) {
+                    lanternLight.intensity = 1.75 + Math.sin(Date.now() * 0.007) * 0.22;
+                }
+                renderer.render(scene, camera);
+            }
+            animate();
+        }
+
+        window.addEventListener('resize', () => {
+            const container = document.getElementById('canvas-container');
+            if (container && camera && renderer) {
+                const w = container.clientWidth || 320;
+                const h = container.clientHeight || 220;
+                camera.aspect = w / h;
+                camera.updateProjectionMatrix();
+                renderer.setSize(w, h);
+            }
+        });
+
+        window.addEventListener('load', () => {
+            if (window.lucide) {
+                lucide.createIcons();
+            }
+            updateSlide();
+            init3D();
+            start19DaysCountdown();
+
+            if (window.location.hash === '#inbox') {
+                toggleInbox();
+            }
+        });
+
+        // 19 Days Countdown Timer Logic
+        function start19DaysCountdown() {
+            const STORAGE_KEY = 'target_countdown_date';
+            let targetTime = localStorage.getItem(STORAGE_KEY);
+
+            if (!targetTime) {
+                // Set target date to 19 days from right now
+                const now = new Date().getTime();
+                const nineteenDaysInMs = 19 * 24 * 60 * 60 * 1000;
+                targetTime = now + nineteenDaysInMs;
+                localStorage.setItem(STORAGE_KEY, targetTime);
+            } else {
+                targetTime = parseInt(targetTime, 10);
+            }
+
+            function updateTimer() {
+                const now = new Date().getTime();
+                const distance = targetTime - now;
+
+                const timerEl = document.getElementById('countdown-timer');
+
+                if (distance <= 0) {
+                    timerEl.innerText = "دەم ب دووماهی هات! (00d 00h 00m 00s)";
+                    timerEl.classList.add('text-rose-400');
+                    return;
+                }
+
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                const pad = (n) => String(n).padStart(2, '0');
+
+                timerEl.innerText = `${days}d ${pad(hours)}h ${pad(minutes)}m ${pad(seconds)}s`;
+            }
+
+            updateTimer();
+            setInterval(updateTimer, 1000);
+        }
+    </script>
+</body>
+</html>
